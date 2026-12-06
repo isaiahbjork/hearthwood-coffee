@@ -118,6 +118,8 @@
       "smallSize": "12 oz"
     },
     "subscribe": true,
+    "hasPlans": true,
+    "installments": true,
     "subscribeTypes": "Single Origin, Blend",
     "offer": { "code": "WELCOME10", "percent": 10, "minutes": 15 }
   }
@@ -248,12 +250,10 @@
   <div class="page-width builder">
     <div class="builder__media"><div class="builder__stage" data-builder-stage style="--c: #5F7891">
         <span class="builder__field" aria-hidden="true"></span><img src="images/ethiopia-guji-hambela-1-800.webp" srcset="images/ethiopia-guji-hambela-1-480.webp 480w, images/ethiopia-guji-hambela-1-640.webp 640w, images/ethiopia-guji-hambela-1-800.webp 800w" width="1000" height="1473" loading="lazy" sizes="(min-width: 990px) 30vw, 70vw" alt="Ethiopia Guji Hambela, 12 oz bag" class="builder__bag" data-stage-bag=""><span class="builder__chips" aria-hidden="true"><span class="code" data-stage-code>ET 01</span><span class="chip" data-stage-size>12 oz · 340 g</span><span class="chip" data-stage-grind>Whole bean</span></span>
-      </div>
-      <div class="builder__roasts">
+      </div><div class="builder__roasts">
         <span class="mono muted">Your first three roasts</span>
         <div class="builder__stamps" data-stage-dates aria-live="polite"><span class="stamp">Tue</span><span class="stamp">Tue</span><span class="stamp">Tue</span></div>
-      </div>
-    </div>
+      </div></div>
 
     <div class="builder__main">
       <div data-reveal><span class="eyebrow">The Hearthwood subscription</span><h2>Never run out on a Monday again.</h2>
@@ -291,28 +291,23 @@
           <fieldset class="step">
             <legend><b>Your coffee</b><span class="mono">01 / 03</span></legend>
             <div class="choices"><label class="choice">
-                    <input type="radio" name="hw-coffee" value="ethiopia-guji-hambela" checked>
-                    <img src="images/ethiopia-guji-hambela-1-320.webp" srcset="images/ethiopia-guji-hambela-1-480.webp 480w" width="1000" height="1473" loading="lazy" sizes="44px" alt="">
+                    <input type="radio" name="hw-coffee" value="ethiopia-guji-hambela" checked><img src="images/ethiopia-guji-hambela-1-320.webp" srcset="images/ethiopia-guji-hambela-1-480.webp 480w" width="1000" height="1473" loading="lazy" sizes="44px" alt="">
                     <span class="choice__name">Ethiopia Guji Hambela<span class="card__notes">Blueberry, Jasmine, Lemon curd</span></span>
                     <span class="choice__tick" aria-hidden="true"></span>
                   </label><label class="choice">
-                    <input type="radio" name="hw-coffee" value="kenya-nyeri-gatomboya">
-                    <img src="images/kenya-nyeri-gatomboya-1-320.webp" srcset="images/kenya-nyeri-gatomboya-1-480.webp 480w" width="1000" height="1473" loading="lazy" sizes="44px" alt="">
+                    <input type="radio" name="hw-coffee" value="kenya-nyeri-gatomboya"><img src="images/kenya-nyeri-gatomboya-1-320.webp" srcset="images/kenya-nyeri-gatomboya-1-480.webp 480w" width="1000" height="1473" loading="lazy" sizes="44px" alt="">
                     <span class="choice__name">Kenya Nyeri Gatomboya AA<span class="card__notes">Blackcurrant, Pink grapefruit, Demerara</span></span>
                     <span class="choice__tick" aria-hidden="true"></span>
                   </label><label class="choice">
-                    <input type="radio" name="hw-coffee" value="colombia-huila-el-mirador">
-                    <img src="images/colombia-huila-el-mirador-1-320.webp" srcset="images/colombia-huila-el-mirador-1-480.webp 480w" width="1000" height="1477" loading="lazy" sizes="44px" alt="">
+                    <input type="radio" name="hw-coffee" value="colombia-huila-el-mirador"><img src="images/colombia-huila-el-mirador-1-320.webp" srcset="images/colombia-huila-el-mirador-1-480.webp 480w" width="1000" height="1477" loading="lazy" sizes="44px" alt="">
                     <span class="choice__name">Colombia Huila El Mirador<span class="card__notes">Red apple, Panela, Cocoa nib</span></span>
                     <span class="choice__tick" aria-hidden="true"></span>
                   </label><label class="choice">
-                    <input type="radio" name="hw-coffee" value="guatemala-huehuetenango">
-                    <img src="images/guatemala-huehuetenango-1-320.webp" srcset="images/guatemala-huehuetenango-1-480.webp 480w" width="1000" height="1473" loading="lazy" sizes="44px" alt="">
+                    <input type="radio" name="hw-coffee" value="guatemala-huehuetenango"><img src="images/guatemala-huehuetenango-1-320.webp" srcset="images/guatemala-huehuetenango-1-480.webp 480w" width="1000" height="1473" loading="lazy" sizes="44px" alt="">
                     <span class="choice__name">Guatemala Huehuetenango La Libertad<span class="card__notes">Milk chocolate, Toasted almond, Orange peel</span></span>
                     <span class="choice__tick" aria-hidden="true"></span>
                   </label><label class="choice">
-                    <input type="radio" name="hw-coffee" value="hearthside-house-blend">
-                    <img src="images/hearthside-house-blend-1-320.webp" srcset="images/hearthside-house-blend-1-480.webp 480w" width="1000" height="1476" loading="lazy" sizes="44px" alt="">
+                    <input type="radio" name="hw-coffee" value="hearthside-house-blend"><img src="images/hearthside-house-blend-1-320.webp" srcset="images/hearthside-house-blend-1-480.webp 480w" width="1000" height="1476" loading="lazy" sizes="44px" alt="">
                     <span class="choice__name">Hearthside House Blend<span class="card__notes">Dark chocolate, Brown sugar, Dried cherry</span></span>
                     <span class="choice__tick" aria-hidden="true"></span>
                   </label></div>
@@ -329,23 +324,15 @@
               <label><input type="radio" name="hw-grind" value="Pour-over grind"><span>Pour-over</span></label>
               <label><input type="radio" name="hw-grind" value="Espresso grind"><span>Espresso</span></label>
             </div>
-          </fieldset>
-
-          <fieldset class="step">
+          </fieldset><fieldset class="step">
             <legend><b>How often</b><span class="mono">03 / 03</span></legend>
             <div class="seg" style="--n:3" data-builder-plans><label><input type="radio" name="selling_plan" value="7001" data-plan-index="0" checked><span>2 weeks<small>Most chosen</small></span></label><label><input type="radio" name="selling_plan" value="7002" data-plan-index="1"><span>Week<small>Daily pot</small></span></label><label><input type="radio" name="selling_plan" value="7003" data-plan-index="2"><span>4 weeks<small>Light drinker</small></span></label></div>
-          </fieldset>
-
-          <input type="hidden" name="id" value="41001">
+          </fieldset><input type="hidden" name="id" value="41001">
           <input type="hidden" name="quantity" value="1">
-          <div class="builder__total" aria-live="polite">
-            <div class="builder__price" data-builder-price>$19.80<s>$22</s></div>
+          <div class="builder__total" aria-live="polite"><div class="builder__price" data-builder-price>$19.80<s>$22</s></div>
             <div class="builder__per">per delivery<br><span data-builder-save>Save 10%</span></div>
-            <p class="builder__next">First bag roasts <strong data-roast-date>Tuesday</strong>, ships the next day. Free shipping on every delivery.</p>
-          </div>
-          <button type="submit" class="button button--full" data-builder-add>Start my subscription <span class="arrow" aria-hidden="true">&rarr;</span></button>
-          <div class="builder__fine"><span>Skip or pause online</span><span>Swap coffees any time</span><span>Cancel in two clicks</span></div>
-        </form></div>
+            <p class="builder__next">First bag roasts <strong data-roast-date>Tuesday</strong>, ships the next day. Free shipping on every delivery.</p></div>
+          <button type="submit" class="button button--full" data-builder-add>Start my subscription <span class="arrow" aria-hidden="true">&rarr;</span></button><div class="builder__fine"><span>Skip or pause online</span><span>Swap coffees any time</span><span>Cancel in two clicks</span></div></form></div>
   </div>
 </section>
 
@@ -353,6 +340,7 @@
   (function () {
     var form = document.querySelector('[data-builder]'); if (!form) return;
     var data = []; try { data = JSON.parse(form.querySelector('[data-builder-data]').textContent); } catch (e) { return; }
+    if (!data.length) return;
     var val = function (n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : null; };
     var money = function (c) { return '$' + (Math.round(c) / 100).toFixed(2).replace(/\.00$/, ''); };
     function current() {
@@ -360,15 +348,15 @@
       var size = val('hw-size'), grind = val('hw-grind');
       var v = p.variants.filter(function (x) { return x.option1 === size && x.option2 === grind; })[0] || p.variants[0];
       var planInput = form.querySelector('input[name="selling_plan"]:checked');
-      var plan = p.plans[planInput ? +planInput.getAttribute('data-plan-index') : 0] || p.plans[0];
+      var plan = p.plans.length ? (p.plans[planInput ? +planInput.getAttribute('data-plan-index') : 0] || p.plans[0]) : null; // null: one-time
       return { p: p, v: v, plan: plan };
     }
     function paint() {
-      var c = current(); var each = Math.round(c.v.price * (100 - c.plan.pct) / 100);
+      var c = current(), pct = c.plan ? c.plan.pct : 0; var each = Math.round(c.v.price * (100 - pct) / 100);
       form.querySelector('input[name="id"]').value = c.v.id;
-      var planInput = form.querySelector('input[name="selling_plan"]:checked'); if (planInput) planInput.value = c.plan.id;
-      form.querySelector('[data-builder-price]').innerHTML = money(each) + (c.plan.pct ? '<s>' + money(c.v.price) + '</s>' : '');
-      form.querySelector('[data-builder-save]').textContent = c.plan.pct ? 'Save ' + money(c.v.price - each) : '';
+      var planInput = form.querySelector('input[name="selling_plan"]:checked'); if (planInput && c.plan) planInput.value = c.plan.id;
+      form.querySelector('[data-builder-price]').innerHTML = money(each) + (pct ? '<s>' + money(c.v.price) + '</s>' : '');
+      form.querySelector('[data-builder-save]').textContent = pct ? 'Save ' + money(c.v.price - each) : '';
     }
     var stage = document.querySelector('[data-builder-stage]'), bag = stage && stage.querySelector('[data-stage-bag]');
     function swap() {
@@ -388,8 +376,9 @@
       stage.querySelector('[data-stage-size]').textContent = size === '2 lb' ? '2 lb · 907 g' : '12 oz · 340 g';
       stage.querySelector('[data-stage-grind]').textContent = grind === 'Whole bean' ? 'Whole bean' : 'Ground for ' + grind.replace(' grind', '').toLowerCase();
       var box = document.querySelector('[data-stage-dates]'), s = window.HW_SCHEDULE && window.HW_SCHEDULE();
-      if (!box || !s) return;
-      var c = current(), m = /(\d+)\s*week/.exec(c.plan.name), weeks = m ? +m[1] : 1;
+      var c = current();
+      if (!box || !s || !c.plan) return;
+      var m = /(\d+)\s*week/.exec(c.plan.name), weeks = m ? +m[1] : 1;
       var f = function (t) { return new Date(t).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', day: '2-digit', month: 'short' }).replace(',', ''); };
       box.innerHTML = [0, 1, 2].map(function (i) { return '<span class="stamp"><small>' + (i ? '+' + weeks * i + ' wk' : 'First') + '</small><b>' + f(s.later ? s.later(s.roast + i * weeks * 7 * 864e5) : s.roast + i * weeks * 7 * 864e5) + '</b></span>'; }).join('');
     }
@@ -411,7 +400,8 @@
     form.addEventListener('submit', function (e) {
       if (!window.HW) return; e.preventDefault();
       var c = current(), btn = form.querySelector('[data-builder-add]'); if (btn.getAttribute('aria-busy') === 'true') return; btn.setAttribute('aria-busy', 'true');
-      window.HW.add([{ id: c.v.id, quantity: 1, selling_plan: c.plan.id }]).then(function () { return window.HW.stamp ? window.HW.stamp(btn) : null; }).then(function () { window.HW.open(); })
+      var item = { id: c.v.id, quantity: 1 }; if (c.plan) item.selling_plan = c.plan.id;
+      window.HW.add([item]).then(function () { return window.HW.stamp ? window.HW.stamp(btn) : null; }).then(function () { window.HW.open(); })
         .catch(function () { form.submit(); }).then(function () { btn.removeAttribute('aria-busy'); });
     });
   })();

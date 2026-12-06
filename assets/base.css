@@ -1339,3 +1339,4 @@ html:not(.reel-on) .reel__shelf { display: block; padding-top: clamp(4rem, 7vw, 
   .bundle select, .bundle__pair select { width: 100%; font-size: .9rem; min-width: 0; }
 }
 .reel-on .shelf__item:first-child { position: relative; z-index: 2; }
+.builder__note { font-size: .85rem; margin: 0 0 1.2rem; }

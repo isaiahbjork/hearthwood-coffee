@@ -289,7 +289,8 @@
     var saved = orig - cart.total_price;
     h += '<div class="totals__row totals__row--brief"><span>' + (saved > 0 ? 'You save ' + money(saved) : 'Subtotal ' + money(orig)) + '</span><span>Shipping ' + (ship && reached(ship, subtotalForTiers()) ? 'free' : 'at checkout') + '</span></div>';
     h += '<div class="totals__row totals__row--total"><span>Total</span><span>' + money(cart.total_price) + '</span></div>';
-    h += '<p class="totals__fine">Taxes at checkout. Subscriptions renew at the same price.' + (cart.total_price >= 5000 ? ' Or 4 interest-free payments of ' + money(Math.ceil(cart.total_price / 4)) + ' with Shop Pay.' : '') + '</p>';
+    // Only what this shop can do: the renewal line needs a selling plan, the instalments line needs Shop Pay.
+    h += '<p class="totals__fine">Taxes at checkout.' + (CFG.hasPlans !== false ? ' Subscriptions renew at the same price.' : '') + (CFG.installments !== false && cart.total_price >= 5000 ? ' Or 4 interest-free payments of ' + money(Math.ceil(cart.total_price / 4)) + ' with Shop Pay.' : '') + '</p>';
     var code = o && o.left > 0 ? o.code : '';
     return h + '<button type="submit" name="checkout" class="button button--accent button--full" data-checkout' + (code ? ' data-code="' + esc(code) + '"' : '') + '>Check out · ' + money(cart.total_price) + '</button></div>';
   }
