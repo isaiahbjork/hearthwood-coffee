@@ -31,7 +31,9 @@
         "shop",
         "help"
       ],
-      "settings": {}
+      "settings": {
+        "note": "Names, reviews and figures on this site are illustrative."
+      }
     },
     "exit-offer": {
       "type": "exit-offer",

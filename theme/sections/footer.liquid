@@ -35,7 +35,7 @@
     </div>
     <p class="ridges__cap mono">The Blue Ridge around Asheville: eight real elevation lines, 35.53° to 35.67° N</p>
     <div class="footer__bottom">
-      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}{% if section.settings.note != blank %}. {{ section.settings.note | escape }}{% endif %}</span>
       <span>{{ section.settings.small_print }}</span>
     </div>
   </div>
@@ -51,7 +51,8 @@
     { "type": "textarea", "id": "blurb", "label": "Short description", "default": "Small-batch coffee roasted every Tuesday in Asheville, North Carolina. Sourced from people we know by name." },
     { "type": "text", "id": "address", "label": "Address", "default": "41 Riverside Dr, Asheville, NC" },
     { "type": "text", "id": "hours", "label": "Hours", "default": "Tasting bar Thu–Sun, 8am–2pm" },
-    { "type": "text", "id": "small_print", "label": "Small print", "default": "Roasted in the River Arts District" }
+    { "type": "text", "id": "small_print", "label": "Small print", "default": "Roasted in the River Arts District" },
+    { "type": "text", "id": "note", "label": "Note after the copyright", "info": "For example that names, reviews and figures are illustrative. Leave empty to hide." }
   ],
   "blocks": [
     {

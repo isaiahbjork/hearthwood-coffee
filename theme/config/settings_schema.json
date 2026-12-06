@@ -210,6 +210,12 @@
     "name": "Product page",
     "settings": [
       {
+        "type": "text",
+        "id": "bestseller_tag",
+        "label": "Tag for the Bestseller label on product cards",
+        "info": "Leave empty until sales back it up."
+      },
+      {
         "type": "range",
         "id": "low_stock_threshold",
         "label": "Show a low-stock line at or below",
