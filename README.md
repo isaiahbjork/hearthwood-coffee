@@ -4,6 +4,10 @@ A custom Shopify Online Store 2.0 theme for a small-batch specialty roaster in A
 
 ![The hero reel: the roastery film opens to full bleed, the first bag rises and drops into the line-up, then the label switches between roast codes](docs/scroll.gif)
 
+**Case study (74 s)** · click the frame to play
+
+[![Hearthwood Coffee case study video, 74 seconds](docs/case-study-poster.jpg)](https://isaiahbjork.github.io/hearthwood-coffee/case-study.mp4)
+
 **Live site:** https://isaiahbjork.github.io/hearthwood-coffee/
 
 **Live Shopify store:** https://hearthwood-coffee-demo.myshopify.com (password: euchaw) · test payments: card number 1, any future expiry, any CVC
