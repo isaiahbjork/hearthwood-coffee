@@ -1,0 +1,110 @@
+{%- comment -%}
+  Hero, scroll-driven in three beats (theme.js "reel"), all on one sticky stage:
+  1. the roastery loop sits in a hearth-arch window beside the headline, then opens to full bleed;
+  2. the first coffee's bag rises over the drum and the next-roast stamp lands on it;
+  3. the film gives way to paper and the bag drops into slot one of the line-up while the rest slide in.
+  The final frame IS the shelf (real links), so the hand-off to the page has no seam.
+  Reduced motion or no JS: no pin; the intro and the shelf render as two plain blocks.
+{%- endcomment -%}
+{%- liquid
+  assign coll = section.settings.collection
+  assign video = section.settings.video
+-%}
+<section class="reel" data-reel aria-label="Hearthwood Coffee Roasters">
+  <div class="reel__track">
+    <div class="reel__stage">
+      <div class="reel__media" data-reel-media>
+        <picture>
+          {%- if section.settings.poster_mobile != blank -%}
+            <source media="(max-width: 749px)" sizes="100vw" srcset="{{ section.settings.poster_mobile | image_url: width: 480 }} 480w, {{ section.settings.poster_mobile | image_url: width: 640 }} 640w">
+          {%- endif -%}
+          {%- if section.settings.poster != blank -%}
+            {{ section.settings.poster | image_url: width: 1280 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 750px) 60vw, 100vw', widths: '640, 800, 1280', alt: section.settings.poster.alt, class: 'reel__poster' }}
+          {%- endif -%}
+        </picture>
+        {%- if video != blank -%}
+          <video class="reel__video" muted loop playsinline preload="none" aria-hidden="true" data-reel-video
+            data-src="{{ video.sources | where: 'mime_type', 'video/mp4' | map: 'url' | first }}"></video>
+        {%- elsif section.settings.video_url != blank -%}
+          <video class="reel__video" muted loop playsinline preload="none" aria-hidden="true" data-reel-video
+            data-src="{{ section.settings.video_url }}" data-src-mobile="{{ section.settings.video_url_mobile | default: section.settings.video_url }}"></video>
+        {%- endif -%}
+        <span class="reel__shade" aria-hidden="true"></span>
+        <span class="reel__paper" aria-hidden="true"></span>
+      </div>
+
+      <div class="reel__intro page-width" data-reel-intro>
+        <div class="reel__copy">
+          {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+          <h1 class="reel__title">{{ section.settings.heading }}</h1>
+          <div class="lede">{{ section.settings.text }}</div>
+          <div class="reel__actions">
+            {%- if section.settings.button_label != blank -%}<a href="{{ section.settings.button_link }}" class="button">{{ section.settings.button_label }}</a>{%- endif -%}
+            {%- if section.settings.button_label_2 != blank -%}<a href="{{ section.settings.button_link_2 }}" class="text-link">{{ section.settings.button_label_2 }} <span class="arrow" aria-hidden="true">&rarr;</span></a>{%- endif -%}
+          </div>
+          <dl class="reel__facts">
+            {%- for block in section.blocks -%}
+              <div {{ block.shopify_attributes }}><dt>{{ block.settings.label }}</dt><dd>{{ block.settings.value }}</dd></div>
+            {%- endfor -%}
+          </dl>
+        </div>
+      </div>
+
+      <div class="reel__beat" aria-hidden="true" data-reel-beat>
+        <p class="reel__line">{{ section.settings.beat_line }}</p>
+        <span class="stamp stamp--big" data-reel-stamp><small>Next roast</small><b data-roast-date>{{ settings.roast_days }}</b></span>
+      </div>
+
+      <div class="reel__cta">
+        {%- if section.settings.button_label != blank -%}<a href="{{ section.settings.button_link }}" class="button button--light">{{ section.settings.button_label }}</a>{%- endif -%}
+        {%- if section.settings.button_label_2 != blank -%}<a href="{{ section.settings.button_link_2 }}" class="text-link">{{ section.settings.button_label_2 }} <span class="arrow" aria-hidden="true">&rarr;</span></a>{%- endif -%}
+      </div>
+
+      <div class="reel__shelf page-width" data-reel-shelf>
+        <div class="reel__shelfhead">
+          <h2>{{ section.settings.shelf_heading }}</h2>
+          {%- if coll != blank -%}
+            <a href="{{ coll.url }}" class="text-link">{{ section.settings.shelf_link }} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          {%- endif -%}
+        </div>
+        <ul class="shelf" role="list">
+          {%- if coll != blank -%}
+            {%- for p in coll.products limit: 5 -%}
+              <li class="shelf__item" style="--n: {{ forloop.index0 }}">{% render 'product-card', product: p, eager: forloop.first, low_priority: true %}</li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero, scroll sequence",
+  "tag": "div",
+  "class": "section-reel",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Loop video", "info": "Muted, 6–10 s, loops. Loads after the page." },
+    { "type": "text", "id": "video_url", "label": "Or a video file URL", "info": "An .mp4 from Content > Files." },
+    { "type": "text", "id": "video_url_mobile", "label": "Phone video file URL", "info": "Optional square crop for phones." },
+    { "type": "image_picker", "id": "poster", "label": "Poster image", "info": "First frame of the video. Shown until it plays, and to visitors who prefer less motion." },
+    { "type": "image_picker", "id": "poster_mobile", "label": "Phone poster image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Small-batch roastery · Asheville, N.C." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Roasted Tuesday. Out the door Wednesday." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Five coffees a season from farms we know by name, roasted twelve kilos at a time on a 1968 drum.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the coffee" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button_label_2", "label": "Second link label", "default": "Build a subscription" },
+    { "type": "url", "id": "button_link_2", "label": "Second link" },
+    { "type": "text", "id": "beat_line", "label": "Line over the film", "default": "Twelve kilos at a time, on a drum built in 1968." },
+    { "type": "collection", "id": "collection", "label": "Line-up collection" },
+    { "type": "text", "id": "shelf_heading", "label": "Line-up heading", "default": "On the roaster now" },
+    { "type": "text", "id": "shelf_link", "label": "Line-up link label", "default": "The winter line-up" }
+  ],
+  "blocks": [
+    { "type": "fact", "name": "Fact", "limit": 3, "settings": [ { "type": "text", "id": "label", "label": "Label", "default": "Batch" }, { "type": "text", "id": "value", "label": "Value", "default": "12 kg" } ] }
+  ],
+  "presets": [ { "name": "Hero, scroll sequence" } ]
+}
+{% endschema %}

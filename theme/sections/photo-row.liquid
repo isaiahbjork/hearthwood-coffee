@@ -1,0 +1,59 @@
+{%- comment -%}
+  A row of documentary photos with one-line captions: the first photo is wide, the rest are tall. Also works with one photo
+  as a full-width band (story page).
+{%- endcomment -%}
+{%- assign count = section.blocks.size -%}
+<section class="section photo-row-section{% if section.settings.style == 'alt' %} section--alt{% elsif section.settings.style == 'dark' %} section--dark{% endif %}{% if section.settings.tight %} photo-row-section--tight{% endif %}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
+      <div class="photo-row__head" data-reveal>
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="h3">{{ section.settings.heading }}</h2>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="photo-row photo-row--{{ count }}">
+      {%- for block in section.blocks -%}
+        <figure class="photo-row__item{% if forloop.first %} photo-row__item--wide{% endif %}" {{ block.shopify_attributes }}>
+          <div class="photo-row__media" data-reveal-img>
+            {%- if block.settings.image != blank -%}
+              {%- liquid
+                if count == 1
+                  assign sz = '(min-width: 750px) calc(100vw - 6rem), 100vw'
+                elsif forloop.first
+                  assign sz = '(min-width: 750px) 50vw, 100vw'
+                else
+                  assign sz = '(min-width: 750px) 25vw, 50vw'
+                endif
+              -%}
+              {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: sz, widths: '480, 800, 1200, 1600, 2400', alt: block.settings.image.alt, style: block.settings.position }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+          {%- if block.settings.caption != blank -%}<figcaption class="mono">{{ block.settings.caption }}</figcaption>{%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Photo row",
+  "class": "section-photo-row",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "select", "id": "style", "label": "Colour", "options": [ { "value": "default", "label": "Paper" }, { "value": "alt", "label": "Stone" }, { "value": "dark", "label": "Ink" } ], "default": "default" },
+    { "type": "checkbox", "id": "tight", "label": "Less space above and below", "default": false }
+  ],
+  "blocks": [
+    { "type": "photo", "name": "Photo", "limit": 3, "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "caption", "label": "Caption" },
+      { "type": "text", "id": "position", "label": "Crop focus (CSS)", "info": "Optional, e.g. object-position: 60% 40%" }
+    ] }
+  ],
+  "presets": [ { "name": "Photo row", "blocks": [ { "type": "photo" }, { "type": "photo" }, { "type": "photo" } ] } ]
+}
+{% endschema %}

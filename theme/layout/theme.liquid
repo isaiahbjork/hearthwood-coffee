@@ -1,0 +1,59 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_background }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-14 -4 128 128%22%3E%3Crect x=%22-14%22 y=%22-4%22 width=%22128%22 height=%22128%22 rx=%2222%22 fill=%22%231B1A17%22/%3E%3Cpath fill=%22%23F1EEE8%22 d=%22M2 0h32v9h-6v102h6v9H2v-9h6V9H2zM66 0h32v9h-6v102h6v9H66v-9h6V9h-6zM28 76a22 22 0 0 1 44 0V61a22 22 0 0 0-44 0zM50 82c7.5 7.5 11 14 11 19.5a11 11 0 0 1-22 0c0-5.5 3.5-12 11-19.5z%22/%3E%3C/svg%3E">
+    {%- endif -%}
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- else -%}<meta name="description" content="{{ page_title | append: ' from ' | append: shop.name | append: ', small-batch coffee roasted every Tuesday in Asheville, NC.' | escape }}">{%- endif -%}
+    {% render 'meta-tags' %}
+
+    <script>document.documentElement.className = 'js' + (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches ? ' reel-on' : '');</script>
+    {% render 'font-faces' %}
+
+    {% style %}
+      :root {
+        --color-bg: {{ settings.color_background }};
+        --color-bg-alt: {{ settings.color_background_alt }};
+        --color-ink: {{ settings.color_text }};
+        --color-accent: {{ settings.color_accent }};
+        --color-accent-dark: {{ settings.color_accent | color_darken: 10 }};
+        --color-sage: {{ settings.color_sage }};
+        --page-width: {{ settings.page_width }}px;
+        --radius: {{ settings.button_radius }}px;
+      }
+    {% endstyle %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}--{{ template.suffix }}{% endif %}">
+    <a class="skip-link visually-hidden" href="#MainContent">Skip to content</a>
+    {% sections 'header-group' %}
+    <main id="MainContent" class="content-for-layout" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+    {% render 'shipping-schedule' %}
+    <div class="toast" id="CartToast" role="status" aria-live="polite" hidden>
+      <span class="toast__text">Added to your bag</span>
+      <a href="{{ routes.cart_url }}" class="toast__link">View bag</a>
+    </div>
+    <script>
+      window.routes = { cart_add_url: '{{ routes.cart_add_url }}', cart_url: '{{ routes.cart_url }}', cart_change_url: '{{ routes.cart_change_url }}', cart_update_url: '{{ routes.cart_update_url }}', root_url: '{{ routes.root_url }}', all_coffee: '{{ routes.all_products_collection_url }}', predictive_search_url: '{{ routes.predictive_search_url }}' };
+    </script>
+  </body>
+</html>

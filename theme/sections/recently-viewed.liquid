@@ -1,0 +1,19 @@
+{%- comment -%} Recently viewed strip. Filled by assets/theme.js from this browser's history (localStorage); hidden until there is something to show. {%- endcomment -%}
+<section class="section section--tight recently" data-recently data-limit="{{ section.settings.limit }}" hidden>
+  <div class="page-width">
+    <h2 class="h3">{{ section.settings.heading }}</h2>
+    <ul class="recently__list" role="list" data-recently-list></ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recently viewed",
+  "class": "section-recently-viewed",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Recently viewed" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 6, "step": 1, "default": 4 }
+  ],
+  "presets": [ { "name": "Recently viewed" } ]
+}
+{% endschema %}

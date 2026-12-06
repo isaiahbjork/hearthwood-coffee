@@ -1,0 +1,45 @@
+<section class="section{% if section.settings.alt_background %} section--alt{% endif %}">
+  <div class="page-width">
+    <div class="section-head" data-reveal>
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.collection != blank -%}
+        <a href="{{ section.settings.collection.url }}" class="text-link">{{ section.settings.link_label }} <span class="muted">({{ section.settings.collection.products_count }})</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      {%- endif -%}
+    </div>
+    <div class="grid grid--{{ section.settings.columns }}{% if section.settings.columns == '5' %} rail{% endif %}" data-stagger>
+      {%- if section.settings.collection != blank -%}
+        {%- assign shown = 0 -%}
+        {%- for p in section.settings.collection.products -%}
+          {%- if product and p.id == product.id -%}{%- continue -%}{%- endif -%}
+          {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+          {% render 'product-card', product: p %}
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <div class="card"><div class="card__media">{{ 'product-1' | placeholder_svg_tag }}</div><div class="card__body"><h3 class="card__title">Your coffee</h3></div></div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "class": "section-featured-collection",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "On the roaster now" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "All coffee" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 5 },
+    { "type": "select", "id": "columns", "label": "Columns", "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" }, { "value": "5", "label": "5 (swipe rail on mobile)" } ], "default": "5" },
+    { "type": "checkbox", "id": "alt_background", "label": "Alternate background", "default": false }
+  ],
+  "presets": [ { "name": "Featured collection" } ]
+}
+{% endschema %}

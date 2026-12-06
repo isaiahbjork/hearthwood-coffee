@@ -1,0 +1,10 @@
+node_modules/
+preview/
+*.zip
+.DS_Store
+__pycache__/
+# raw media (labels, cut-outs, relabelled photos) stays out of git
+labels/
+cutouts/
+photos-labelled/
+photos-incoming/

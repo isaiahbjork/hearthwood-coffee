@@ -1,0 +1,5 @@
+{%- assign target = product.selected_or_first_available_variant -%}
+<span class="price">
+  {%- if product.price_varies -%}From {% endif -%}{{ product.price_min | money_without_trailing_zeros }}
+  {%- if target.compare_at_price > target.price -%}<s>{{ target.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+</span>

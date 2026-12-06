@@ -1,0 +1,7 @@
+{%- comment -%} Compact product JSON for the cart drawer offers. Accepts: product {%- endcomment -%}
+{%- if product != blank -%}
+  {%- assign v = product.selected_or_first_available_variant -%}
+  { "product_id": {{ product.id }}, "handle": {{ product.handle | json }}, "title": {{ product.title | json }}, "url": {{ product.url | json }},
+    "image": {{ product.featured_media | image_url: width: 160 | json }}, "variant_id": {{ v.id }}, "variant_title": {{ v.title | json }},
+    "price": {{ v.price }}, "available": {{ v.available | json }}, "default_variant": {{ product.has_only_default_variant | json }} }
+{%- else -%}null{%- endif -%}

@@ -1,0 +1,54 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Roast day, in your inbox",
+        "text": "One short email when a new coffee lands, with the roast date and how we brew it."
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "help"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help"
+      ],
+      "settings": {}
+    },
+    "exit-offer": {
+      "type": "exit-offer",
+      "settings": {
+        "enabled": true,
+        "on_product": true,
+        "on_cart": true,
+        "delay": 10,
+        "product": "tasting-flight",
+        "code": "WELCOME10",
+        "minutes": 15
+      }
+    }
+  },
+  "order": [
+    "newsletter",
+    "footer",
+    "exit-offer"
+  ]
+}

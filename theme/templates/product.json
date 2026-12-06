@@ -1,0 +1,94 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "t1": {
+          "type": "trust",
+          "settings": {
+            "icon": "guarantee",
+            "title": "Taste guarantee",
+            "text": "Not for you? We replace it."
+          }
+        },
+        "t2": {
+          "type": "trust",
+          "settings": {
+            "icon": "returns",
+            "title": "30-day returns",
+            "text": "Free on unopened gear."
+          }
+        },
+        "t3": {
+          "type": "trust",
+          "settings": {
+            "icon": "delivery",
+            "title": "Delivery",
+            "text": "2 to 5 days after it ships."
+          }
+        },
+        "pairs": {
+          "type": "pairs",
+          "settings": {
+            "heading": "Pairs well with",
+            "products": [
+              "hand-burr-grinder",
+              "pour-over-kit",
+              "stoneware-mug"
+            ]
+          }
+        },
+        "starter": {
+          "type": "starter",
+          "settings": {
+            "text": "Not ready for a full bag? Start with",
+            "product": "tasting-flight"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "starter",
+        "pairs"
+      ],
+      "settings": {
+        "show_dynamic_checkout": false
+      }
+    },
+    "bundle": {
+      "type": "bag-bundle",
+      "settings": {
+        "collection": "all-coffee",
+        "size_value": "12 oz",
+        "discount_percent": 10
+      }
+    },
+    "related": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Also on the roaster",
+        "collection": "all-coffee",
+        "link_label": "All coffee",
+        "limit": 4,
+        "columns": "4",
+        "alt_background": false
+      }
+    },
+    "recently": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "Recently viewed",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "bundle",
+    "related",
+    "recently"
+  ]
+}

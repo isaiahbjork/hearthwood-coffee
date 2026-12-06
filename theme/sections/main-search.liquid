@@ -1,0 +1,19 @@
+<section class="page-width section">
+  <h1>Search</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="newsletter" style="margin:0 0 3rem;max-width:none">
+    <label for="SearchQ" class="visually-hidden">Search</label>
+    <div style="display:flex;gap:.5rem"><input id="SearchQ" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Try “Kenya” or “chocolate”" style="flex:1;font:inherit;padding:1rem 1.3rem;border-radius:40px;border:1.5px solid rgba(43,29,22,.25);background:transparent"><button class="button">Search</button></div>
+  </form>
+  {%- if search.performed -%}
+    <p class="muted">{{ search.results_count }} results for “{{ search.terms }}”</p>
+    <div class="grid grid--4">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- else -%}<a class="card" href="{{ item.url }}"><h3 class="card__title">{{ item.title }}</h3></a>{%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

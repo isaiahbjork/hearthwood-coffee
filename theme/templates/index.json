@@ -1,0 +1,370 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-reel",
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Batch",
+            "value": "12 kg"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "Drum",
+            "value": "1968"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "Line-up",
+            "value": "5 coffees"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "settings": {
+        "video_url": "https://isaiahbjork.github.io/hearthwood-coffee/media/roastery-1280.mp4",
+        "video_url_mobile": "https://isaiahbjork.github.io/hearthwood-coffee/media/roastery-sq.mp4",
+        "poster": "shopify://shop_images/hearthwood-hero-poster.jpg",
+        "poster_mobile": "shopify://shop_images/hearthwood-hero-poster-sq.jpg",
+        "eyebrow": "Small-batch roastery · Asheville, N.C.",
+        "heading": "Roasted Tuesday. Out the door Wednesday.",
+        "text": "<p>Five coffees a season from farms we know by name, roasted twelve kilos at a time and shipped the day after they leave the drum.</p>",
+        "button_label": "Shop the coffee",
+        "button_link": "shopify://collections/all-coffee",
+        "button_label_2": "Build a subscription",
+        "button_link_2": "#subscribe",
+        "beat_line": "First up this week: a washed Ethiopia from 2,000 metres.",
+        "collection": "all-coffee",
+        "shelf_heading": "On the roaster now",
+        "shelf_link": "The winter line-up"
+      }
+    },
+    "kit": {
+      "type": "kit-bundle",
+      "blocks": {
+        "i1": {
+          "type": "item",
+          "settings": {
+            "item": "Stoneware dripper, size 02"
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "item": "100 unbleached filters"
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "item": "600 ml glass server"
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "item": "12 oz bag of your choice"
+          }
+        },
+        "i5": {
+          "type": "item",
+          "settings": {
+            "item": "Printed brew card"
+          }
+        },
+        "i6": {
+          "type": "item",
+          "settings": {
+            "item": "Gift-ready box"
+          }
+        },
+        "c1": {
+          "type": "coffee",
+          "settings": {
+            "product": "ethiopia-guji-hambela",
+            "image": "shopify://shop_images/hearthwood-brew-ethiopia.jpg"
+          }
+        },
+        "c2": {
+          "type": "coffee",
+          "settings": {
+            "product": "kenya-nyeri-gatomboya",
+            "image": "shopify://shop_images/hearthwood-brew-kenya.jpg"
+          }
+        },
+        "c3": {
+          "type": "coffee",
+          "settings": {
+            "product": "colombia-huila-el-mirador",
+            "image": "shopify://shop_images/hearthwood-brew-colombia.jpg"
+          }
+        },
+        "c4": {
+          "type": "coffee",
+          "settings": {
+            "product": "guatemala-huehuetenango",
+            "image": "shopify://shop_images/hearthwood-brew-guatemala.jpg"
+          }
+        },
+        "c5": {
+          "type": "coffee",
+          "settings": {
+            "product": "hearthside-house-blend",
+            "image": "shopify://shop_images/hearthwood-brew-hearthside.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "settings": {
+        "product": "pour-over-kit",
+        "eyebrow": "The Pour-Over Kit",
+        "heading": "Everything for a better morning cup.",
+        "text": "<p>A stoneware dripper thrown for us by Fern Hill Pottery in Black Mountain, a glass server, a hundred filters and a bag of whichever coffee you like best. Our most-gifted thing.</p>",
+        "image": "shopify://shop_images/hearthwood-brew.jpg"
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "blocks": {
+        "b1": {
+          "type": "point",
+          "settings": {
+            "title": "Bought by name",
+            "text": "Every coffee comes from a farm or co-op we have visited or talk to every harvest."
+          }
+        },
+        "b2": {
+          "type": "point",
+          "settings": {
+            "title": "Roasted in small batches",
+            "text": "Twelve kilos at a time on a rebuilt 1968 drum roaster, so each coffee gets its own profile."
+          }
+        },
+        "b3": {
+          "type": "point",
+          "settings": {
+            "title": "Shipped fresh",
+            "text": "We roast on Tuesday and ship on Wednesday, so your coffee leaves us the day after roasting."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hearthwood-story.jpg",
+        "reverse": true,
+        "style": "dark",
+        "eyebrow": "",
+        "heading": "Roasted in the mountains, twelve kilos at a time.",
+        "text": "<p>Hearthwood is two people and one stubborn old roaster in Asheville's River Arts District. We buy a few great coffees each season instead of thirty fine ones.</p>",
+        "button_label": "Read our story",
+        "button_link": "shopify://pages/our-story",
+        "wide": true,
+        "media": "roast_profiles"
+      }
+    },
+    "builder": {
+      "type": "subscription-builder",
+      "settings": {
+        "collection": "subscribable",
+        "image": "shopify://shop_images/hearthwood-subscription.jpg",
+        "caption": "Every 1, 2 or 4 weeks",
+        "eyebrow": "The Hearthwood subscription",
+        "heading": "Never run out on a Monday again.",
+        "text": "<p>Choose a coffee, a size and how often. Every bag is roasted on Tuesday, shipped Wednesday, and costs 10% less than it does on the shelf.</p>"
+      }
+    },
+    "label": {
+      "type": "label-anatomy",
+      "blocks": {
+        "l0": {
+          "type": "label",
+          "settings": {
+            "image": "shopify://shop_images/label-ethiopia.jpg",
+            "code": "ET 01",
+            "colour": "#5F7891",
+            "caption": "Ethiopia Guji Hambela"
+          }
+        },
+        "l1": {
+          "type": "label",
+          "settings": {
+            "image": "shopify://shop_images/label-kenya.jpg",
+            "code": "KE 02",
+            "colour": "#6F4A5C",
+            "caption": "Kenya Nyeri Gatomboya AA"
+          }
+        },
+        "l2": {
+          "type": "label",
+          "settings": {
+            "image": "shopify://shop_images/label-colombia.jpg",
+            "code": "CO 03",
+            "colour": "#A4503F",
+            "caption": "Colombia Huila El Mirador"
+          }
+        },
+        "l3": {
+          "type": "label",
+          "settings": {
+            "image": "shopify://shop_images/label-guatemala.jpg",
+            "code": "GT 04",
+            "colour": "#66734F",
+            "caption": "Guatemala Huehuetenango"
+          }
+        },
+        "l4": {
+          "type": "label",
+          "settings": {
+            "image": "shopify://shop_images/label-hearthside.jpg",
+            "code": "HW 05",
+            "colour": "#3A3937",
+            "caption": "Hearthside House Blend"
+          }
+        },
+        "m0": {
+          "type": "mark",
+          "settings": {
+            "title": "The code",
+            "text": "Two letters for the origin (HW is our house blend), two digits for its place in the line-up, lightest first: 01 to 05.",
+            "x": 100,
+            "y": 9
+          }
+        },
+        "m1": {
+          "type": "mark",
+          "settings": {
+            "title": "The skyline",
+            "text": "The real ridgeline above the farm, drawn from satellite elevation data.",
+            "x": 0,
+            "y": 49
+          }
+        },
+        "m2": {
+          "type": "mark",
+          "settings": {
+            "title": "The dashed band",
+            "text": "The altitude it grows at, set against its own mountains.",
+            "x": 100,
+            "y": 58
+          }
+        },
+        "m3": {
+          "type": "mark",
+          "settings": {
+            "title": "The notes",
+            "text": "Three things we taste on the cupping table. Never more than three.",
+            "x": 0,
+            "y": 70
+          }
+        },
+        "m4": {
+          "type": "mark",
+          "settings": {
+            "title": "The pips",
+            "text": "Roast level, one to five. Two light roasts share one pip; the code keeps them in order.",
+            "x": 100,
+            "y": 85
+          }
+        },
+        "m5": {
+          "type": "mark",
+          "settings": {
+            "title": "The stamp",
+            "text": "The Tuesday it was roasted, stamped by hand the morning it ships.",
+            "x": 0,
+            "y": 95
+          }
+        }
+      },
+      "block_order": [
+        "l0",
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "m0",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "settings": {
+        "heading": "Every mark on the bag means something.",
+        "text": "<p>Five coffees, one label. Pick a code to see its bag.</p>",
+        "alt_background": false
+      }
+    },
+    "photos": {
+      "type": "photo-row",
+      "blocks": {
+        "p1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/hearthwood-roaster-drum.jpg",
+            "caption": "Tuesday, 9:40. A batch leaves the 1968 drum for the cooling tray."
+          }
+        },
+        "p2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/hearthwood-stamping.jpg",
+            "caption": "Every bag is stamped by hand with its roast date.",
+            "position": "object-position: 62% 50%"
+          }
+        },
+        "p3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/hearthwood-cupping.jpg",
+            "caption": "Every batch is cupped, light to dark, before it ships."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "eyebrow": "At the roastery",
+        "heading": "",
+        "style": "default",
+        "tight": false
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "builder",
+    "kit",
+    "label",
+    "story",
+    "photos"
+  ]
+}

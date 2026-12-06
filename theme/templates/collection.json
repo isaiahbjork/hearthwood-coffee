@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "menu": "shop",
+        "per_page": 12,
+        "columns": "4",
+        "promo_image": "shopify://shop_images/hearthwood-subscription.jpg",
+        "promo_eyebrow": "Subscribe and save 10%",
+        "promo_heading": "Any of these, on a schedule.",
+        "promo_link_label": "Build a subscription",
+        "promo_link": "shopify://collections/subscribable"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

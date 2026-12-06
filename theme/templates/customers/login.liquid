@@ -1,0 +1,19 @@
+<div class="page-width account">
+  <h1>Sign in</h1>
+  {%- form 'customer_login' -%}
+    {{ form.errors | default_errors }}
+    <div class="field"><label for="CustomerEmail">Email</label><input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required></div>
+    <div class="field"><label for="CustomerPassword">Password</label><input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required></div>
+    <button class="button button--full">Sign in</button>
+    <p style="margin-top:1rem"><a class="link" href="{{ routes.account_register_url }}">Create an account</a> · <a class="link" href="#recover">Forgot your password?</a></p>
+  {%- endform -%}
+  <div id="recover" style="margin-top:3rem">
+    <h2 class="h3">Reset your password</h2>
+    {%- form 'recover_customer_password' -%}
+      {{ form.errors | default_errors }}
+      {%- if form.posted_successfully? -%}<p>We sent you an email with a reset link.</p>{%- endif -%}
+      <div class="field"><label for="RecoverEmail">Email</label><input type="email" name="email" id="RecoverEmail" autocomplete="email" required></div>
+      <button class="button button--outline">Send reset link</button>
+    {%- endform -%}
+  </div>
+</div>

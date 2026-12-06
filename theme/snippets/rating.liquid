@@ -1,0 +1,13 @@
+{%- comment -%}
+  Star rating from the standard reviews metafields (reviews.rating, reviews.rating_count), written by any reviews app
+  that supports them (Shopify Product Reviews, Judge.me, Okendo...). Renders nothing when a product has no reviews.
+{%- endcomment -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- assign rating_count = product.metafields.reviews.rating_count.value -%}
+{%- if rating != blank and rating_count > 0 -%}
+  {%- assign pct = rating.rating | divided_by: rating.scale_max | times: 100 -%}
+  <p class="rating">
+    <span class="rating__stars" style="--pct: {{ pct }}%" role="img" aria-label="Rated {{ rating.rating | round: 1 }} out of {{ rating.scale_max }}"></span>
+    <span>{{ rating.rating | round: 1 }} · {{ rating_count }} reviews</span>
+  </p>
+{%- endif -%}

@@ -1,0 +1,994 @@
+{
+ "products": [
+  {
+   "handle": "ethiopia-guji-hambela",
+   "key": "ethiopia",
+   "code": "ET 01",
+   "title": "Ethiopia Guji Hambela",
+   "type": "Single Origin",
+   "roast": "Light",
+   "process": "Washed",
+   "origin": "Hambela Wamena, Guji, Ethiopia",
+   "altitude": "2,000\u20132,250 m",
+   "variety": "Kurume, Wolisho (heirloom)",
+   "producer": "Smallholders delivering to the Hambela washing station",
+   "notes": [
+    "Blueberry",
+    "Jasmine",
+    "Lemon curd"
+   ],
+   "price": 22,
+   "price2": 52,
+   "band": "#5F7891",
+   "accent": "#C9D3EA",
+   "lede": "Our brightest coffee: blueberry up front, jasmine on the nose, and a finish like lemon curd on toast.",
+   "body": "Hambela sits high in the Guji zone, where cherries ripen slowly in cool nights. This lot is washed and dried on raised beds for two weeks, which keeps it clean and floral. We roast it light to protect the fruit. Best as a pour-over, and a surprise as a cold brew.",
+   "brew": "Pour-over \u00b7 22 g coffee to 350 g water at 94\u00a0\u00b0C \u00b7 3:00",
+   "sweet": 4,
+   "acid": 5,
+   "body_lvl": 2,
+   "variants": [
+    {
+     "title": "12 oz / Whole bean",
+     "option1": "12 oz",
+     "option2": "Whole bean",
+     "price": 2200,
+     "sku": "HW-ETH-12OZ-WH",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "12 oz / Pour-over grind",
+     "option1": "12 oz",
+     "option2": "Pour-over grind",
+     "price": 2200,
+     "sku": "HW-ETH-12OZ-PO",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "12 oz / Espresso grind",
+     "option1": "12 oz",
+     "option2": "Espresso grind",
+     "price": 2200,
+     "sku": "HW-ETH-12OZ-ES",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "2 lb / Whole bean",
+     "option1": "2 lb",
+     "option2": "Whole bean",
+     "price": 5200,
+     "sku": "HW-ETH-2LB-WH",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "ethiopia-guji-hambela-2lb.png"
+    },
+    {
+     "title": "2 lb / Pour-over grind",
+     "option1": "2 lb",
+     "option2": "Pour-over grind",
+     "price": 5200,
+     "sku": "HW-ETH-2LB-PO",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "ethiopia-guji-hambela-2lb.png"
+    },
+    {
+     "title": "2 lb / Espresso grind",
+     "option1": "2 lb",
+     "option2": "Espresso grind",
+     "price": 5200,
+     "sku": "HW-ETH-2LB-ES",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "ethiopia-guji-hambela-2lb.png"
+    }
+   ],
+   "tags": [
+    "Single Origin",
+    "Roast: Light",
+    "Process: Washed",
+    "Subscribable",
+    "Note: Blueberry",
+    "Note: Jasmine",
+    "Note: Lemon curd",
+    "Sweetness: 4",
+    "Acidity: 5",
+    "Body: 2",
+    "Code: ET 01",
+    "Colour: #5F7891"
+   ],
+   "body_html": "<p>Our brightest coffee: blueberry up front, jasmine on the nose, and a finish like lemon curd on toast.</p><p>Hambela sits high in the Guji zone, where cherries ripen slowly in cool nights. This lot is washed and dried on raised beds for two weeks, which keeps it clean and floral. We roast it light to protect the fruit. Best as a pour-over, and a surprise as a cold brew.</p><ul><li><strong>Tasting notes:</strong> Blueberry, Jasmine, Lemon curd</li><li><strong>Origin:</strong> Hambela Wamena, Guji, Ethiopia</li><li><strong>Producer:</strong> Smallholders delivering to the Hambela washing station</li><li><strong>Altitude:</strong> 2,000\u20132,250 m</li><li><strong>Variety:</strong> Kurume, Wolisho (heirloom)</li><li><strong>Process:</strong> Washed</li><li><strong>Roast:</strong> Light</li></ul><p><strong>How we brew it:</strong> Pour-over \u00b7 22 g coffee to 350 g water at 94\u00a0\u00b0C \u00b7 3:00</p>",
+   "images": [
+    "ethiopia-guji-hambela-1.png",
+    "ethiopia-guji-hambela-2.jpg",
+    "ethiopia-guji-hambela-open.jpg",
+    "ethiopia-guji-hambela-side.jpg",
+    "ethiopia-guji-hambela-hand.jpg",
+    "brew-ethiopia.jpg",
+    "ethiopia-guji-hambela-3.jpg",
+    "guji-beds.jpg",
+    "ethiopia-guji-hambela-2lb.png"
+   ],
+   "image_alts": [
+    "Ethiopia Guji Hambela, 12 oz bag",
+    "Ethiopia Guji Hambela with a cup and the flavours in its notes: blueberry, jasmine, lemon curd",
+    "A bag of ET 01 Ethiopia and its beans",
+    "The ET 01 bag turned to show its side gusset and tin tie",
+    "A 12 oz bag of ET 01 Ethiopia held in hand",
+    "Brewing ET 01 Ethiopia as a pour-over with the stoneware dripper",
+    "The ET 01 label up close: origin skyline, notes and roast date",
+    "Raised drying beds in the Guji highlands of Ethiopia",
+    "Ethiopia Guji Hambela, 2 lb bag"
+   ],
+   "options": [
+    "Size",
+    "Grind"
+   ]
+  },
+  {
+   "handle": "kenya-nyeri-gatomboya",
+   "key": "kenya",
+   "code": "KE 02",
+   "title": "Kenya Nyeri Gatomboya AA",
+   "type": "Single Origin",
+   "roast": "Light",
+   "process": "Washed",
+   "origin": "Nyeri County, Kenya",
+   "altitude": "1,700\u20131,900 m",
+   "variety": "SL28, SL34, Ruiru 11",
+   "producer": "Smallholder members of a Nyeri farmers\u2019 cooperative",
+   "notes": [
+    "Blackcurrant",
+    "Pink grapefruit",
+    "Demerara"
+   ],
+   "price": 24,
+   "price2": 56,
+   "band": "#6F4A5C",
+   "accent": "#E3C1CF",
+   "lede": "Juicy and bold: blackcurrant and pink grapefruit, held together by a demerara sweetness.",
+   "body": "Grown on the red volcanic soil below Mount Kenya and processed at the Gatomboya factory with a double fermentation and a long soak. AA is the largest screen size, and the cup is just as big. Our most-requested limited lot, back for its third year.",
+   "brew": "Pour-over \u00b7 20 g to 320 g at 95\u00a0\u00b0C \u00b7 2:45",
+   "sweet": 4,
+   "acid": 5,
+   "body_lvl": 3,
+   "badge": "Back in stock",
+   "low2": 6,
+   "variants": [
+    {
+     "title": "12 oz / Whole bean",
+     "option1": "12 oz",
+     "option2": "Whole bean",
+     "price": 2400,
+     "sku": "HW-KEN-12OZ-WH",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "12 oz / Pour-over grind",
+     "option1": "12 oz",
+     "option2": "Pour-over grind",
+     "price": 2400,
+     "sku": "HW-KEN-12OZ-PO",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "12 oz / Espresso grind",
+     "option1": "12 oz",
+     "option2": "Espresso grind",
+     "price": 2400,
+     "sku": "HW-KEN-12OZ-ES",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "2 lb / Whole bean",
+     "option1": "2 lb",
+     "option2": "Whole bean",
+     "price": 5600,
+     "sku": "HW-KEN-2LB-WH",
+     "available": true,
+     "inventory_quantity": 6,
+     "image": "kenya-nyeri-gatomboya-2lb.png"
+    },
+    {
+     "title": "2 lb / Pour-over grind",
+     "option1": "2 lb",
+     "option2": "Pour-over grind",
+     "price": 5600,
+     "sku": "HW-KEN-2LB-PO",
+     "available": true,
+     "inventory_quantity": 6,
+     "image": "kenya-nyeri-gatomboya-2lb.png"
+    },
+    {
+     "title": "2 lb / Espresso grind",
+     "option1": "2 lb",
+     "option2": "Espresso grind",
+     "price": 5600,
+     "sku": "HW-KEN-2LB-ES",
+     "available": true,
+     "inventory_quantity": 6,
+     "image": "kenya-nyeri-gatomboya-2lb.png"
+    }
+   ],
+   "tags": [
+    "Single Origin",
+    "Roast: Light",
+    "Process: Washed",
+    "Subscribable",
+    "Back in stock",
+    "Note: Blackcurrant",
+    "Note: Pink grapefruit",
+    "Note: Demerara",
+    "Sweetness: 4",
+    "Acidity: 5",
+    "Body: 3",
+    "Code: KE 02",
+    "Colour: #6F4A5C"
+   ],
+   "body_html": "<p>Juicy and bold: blackcurrant and pink grapefruit, held together by a demerara sweetness.</p><p>Grown on the red volcanic soil below Mount Kenya and processed at the Gatomboya factory with a double fermentation and a long soak. AA is the largest screen size, and the cup is just as big. Our most-requested limited lot, back for its third year.</p><ul><li><strong>Tasting notes:</strong> Blackcurrant, Pink grapefruit, Demerara</li><li><strong>Origin:</strong> Nyeri County, Kenya</li><li><strong>Producer:</strong> Smallholder members of a Nyeri farmers\u2019 cooperative</li><li><strong>Altitude:</strong> 1,700\u20131,900 m</li><li><strong>Variety:</strong> SL28, SL34, Ruiru 11</li><li><strong>Process:</strong> Washed</li><li><strong>Roast:</strong> Light</li></ul><p><strong>How we brew it:</strong> Pour-over \u00b7 20 g to 320 g at 95\u00a0\u00b0C \u00b7 2:45</p>",
+   "images": [
+    "kenya-nyeri-gatomboya-1.png",
+    "kenya-nyeri-gatomboya-2.jpg",
+    "kenya-nyeri-gatomboya-open.jpg",
+    "kenya-nyeri-gatomboya-side.jpg",
+    "kenya-nyeri-gatomboya-hand.jpg",
+    "brew-kenya.jpg",
+    "kenya-nyeri-gatomboya-3.jpg",
+    "kenya-nyeri-gatomboya-2lb.png"
+   ],
+   "image_alts": [
+    "Kenya Nyeri Gatomboya AA, 12 oz bag",
+    "Kenya Nyeri Gatomboya AA with a cup and the flavours in its notes: blackcurrant, pink grapefruit, demerara",
+    "A bag of KE 02 Kenya and its beans",
+    "The KE 02 bag turned to show its side gusset and tin tie",
+    "A 12 oz bag of KE 02 Kenya held in hand",
+    "Brewing KE 02 Kenya as a pour-over with the stoneware dripper",
+    "The KE 02 label up close: origin skyline, notes and roast date",
+    "Kenya Nyeri Gatomboya AA, 2 lb bag"
+   ],
+   "options": [
+    "Size",
+    "Grind"
+   ]
+  },
+  {
+   "handle": "colombia-huila-el-mirador",
+   "key": "colombia",
+   "code": "CO 03",
+   "title": "Colombia Huila El Mirador",
+   "type": "Single Origin",
+   "roast": "Medium-light",
+   "process": "Washed",
+   "origin": "La Plata, Huila, Colombia",
+   "altitude": "1,750 m",
+   "variety": "Caturra, Castillo",
+   "producer": "The Ortiz family, El Mirador farm",
+   "notes": [
+    "Red apple",
+    "Panela",
+    "Cocoa nib"
+   ],
+   "price": 19,
+   "price2": 44,
+   "band": "#A4503F",
+   "accent": "#EBC7B8",
+   "lede": "The everyday cup we drink most at the roastery: crisp red apple, panela sweetness, a little cocoa at the end.",
+   "body": "The Ortiz family has grown coffee on the slopes above La Plata for three generations. Their El Mirador lot is fermented for 36 hours before washing, which builds a rounded, brown-sugar sweetness. Forgiving on any brewer, and very good with milk.",
+   "brew": "Drip or Chemex \u00b7 1:16 ratio \u00b7 4:00",
+   "sweet": 5,
+   "acid": 3,
+   "body_lvl": 3,
+   "badge": "Bestseller",
+   "variants": [
+    {
+     "title": "12 oz / Whole bean",
+     "option1": "12 oz",
+     "option2": "Whole bean",
+     "price": 1900,
+     "sku": "HW-COL-12OZ-WH",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "12 oz / Pour-over grind",
+     "option1": "12 oz",
+     "option2": "Pour-over grind",
+     "price": 1900,
+     "sku": "HW-COL-12OZ-PO",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "12 oz / Espresso grind",
+     "option1": "12 oz",
+     "option2": "Espresso grind",
+     "price": 1900,
+     "sku": "HW-COL-12OZ-ES",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "2 lb / Whole bean",
+     "option1": "2 lb",
+     "option2": "Whole bean",
+     "price": 4400,
+     "sku": "HW-COL-2LB-WH",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "colombia-huila-el-mirador-2lb.png"
+    },
+    {
+     "title": "2 lb / Pour-over grind",
+     "option1": "2 lb",
+     "option2": "Pour-over grind",
+     "price": 4400,
+     "sku": "HW-COL-2LB-PO",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "colombia-huila-el-mirador-2lb.png"
+    },
+    {
+     "title": "2 lb / Espresso grind",
+     "option1": "2 lb",
+     "option2": "Espresso grind",
+     "price": 4400,
+     "sku": "HW-COL-2LB-ES",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "colombia-huila-el-mirador-2lb.png"
+    }
+   ],
+   "tags": [
+    "Single Origin",
+    "Roast: Medium-light",
+    "Process: Washed",
+    "Subscribable",
+    "Bestseller",
+    "Note: Red apple",
+    "Note: Panela",
+    "Note: Cocoa nib",
+    "Sweetness: 5",
+    "Acidity: 3",
+    "Body: 3",
+    "Code: CO 03",
+    "Colour: #A4503F"
+   ],
+   "body_html": "<p>The everyday cup we drink most at the roastery: crisp red apple, panela sweetness, a little cocoa at the end.</p><p>The Ortiz family has grown coffee on the slopes above La Plata for three generations. Their El Mirador lot is fermented for 36 hours before washing, which builds a rounded, brown-sugar sweetness. Forgiving on any brewer, and very good with milk.</p><ul><li><strong>Tasting notes:</strong> Red apple, Panela, Cocoa nib</li><li><strong>Origin:</strong> La Plata, Huila, Colombia</li><li><strong>Producer:</strong> The Ortiz family, El Mirador farm</li><li><strong>Altitude:</strong> 1,750 m</li><li><strong>Variety:</strong> Caturra, Castillo</li><li><strong>Process:</strong> Washed</li><li><strong>Roast:</strong> Medium-light</li></ul><p><strong>How we brew it:</strong> Drip or Chemex \u00b7 1:16 ratio \u00b7 4:00</p>",
+   "images": [
+    "colombia-huila-el-mirador-1.png",
+    "colombia-huila-el-mirador-2.jpg",
+    "colombia-huila-el-mirador-open.jpg",
+    "colombia-huila-el-mirador-side.jpg",
+    "colombia-huila-el-mirador-hand.jpg",
+    "brew-colombia.jpg",
+    "colombia-huila-el-mirador-3.jpg",
+    "huila-hillside.jpg",
+    "colombia-huila-el-mirador-2lb.png"
+   ],
+   "image_alts": [
+    "Colombia Huila El Mirador, 12 oz bag",
+    "Colombia Huila El Mirador with a cup and the flavours in its notes: red apple, panela, cocoa nib",
+    "A bag of CO 03 Colombia and its beans",
+    "The CO 03 bag turned to show its side gusset and tin tie",
+    "A 12 oz bag of CO 03 Colombia held in hand",
+    "Brewing CO 03 Colombia as a pour-over with the stoneware dripper",
+    "The CO 03 label up close: origin skyline, notes and roast date",
+    "Picking ripe cherries on a hillside in Huila, Colombia",
+    "Colombia Huila El Mirador, 2 lb bag"
+   ],
+   "options": [
+    "Size",
+    "Grind"
+   ]
+  },
+  {
+   "handle": "guatemala-huehuetenango",
+   "key": "guatemala",
+   "code": "GT 04",
+   "title": "Guatemala Huehuetenango La Libertad",
+   "type": "Single Origin",
+   "roast": "Medium",
+   "process": "Washed",
+   "origin": "La Libertad, Huehuetenango, Guatemala",
+   "altitude": "1,600\u20131,800 m",
+   "variety": "Bourbon, Caturra",
+   "producer": "Asociaci\u00f3n de Caficultores La Libertad",
+   "notes": [
+    "Milk chocolate",
+    "Toasted almond",
+    "Orange peel"
+   ],
+   "price": 18,
+   "price2": 42,
+   "band": "#66734F",
+   "accent": "#C9D6C3",
+   "lede": "Milk chocolate and toasted almond, with a twist of orange peel. The one to give someone who says they like coffee that tastes like coffee.",
+   "body": "From a cooperative of 90 small farms in the dry, high valleys of Huehuetenango. Warm days and cold nights give a dense bean that takes a medium roast beautifully. Excellent as espresso and in a French press.",
+   "brew": "French press \u00b7 30 g to 500 g \u00b7 4:00, then plunge slowly",
+   "sweet": 4,
+   "acid": 2,
+   "body_lvl": 4,
+   "variants": [
+    {
+     "title": "12 oz / Whole bean",
+     "option1": "12 oz",
+     "option2": "Whole bean",
+     "price": 1800,
+     "sku": "HW-GUA-12OZ-WH",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "12 oz / Pour-over grind",
+     "option1": "12 oz",
+     "option2": "Pour-over grind",
+     "price": 1800,
+     "sku": "HW-GUA-12OZ-PO",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "12 oz / Espresso grind",
+     "option1": "12 oz",
+     "option2": "Espresso grind",
+     "price": 1800,
+     "sku": "HW-GUA-12OZ-ES",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "2 lb / Whole bean",
+     "option1": "2 lb",
+     "option2": "Whole bean",
+     "price": 4200,
+     "sku": "HW-GUA-2LB-WH",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "guatemala-huehuetenango-2lb.png"
+    },
+    {
+     "title": "2 lb / Pour-over grind",
+     "option1": "2 lb",
+     "option2": "Pour-over grind",
+     "price": 4200,
+     "sku": "HW-GUA-2LB-PO",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "guatemala-huehuetenango-2lb.png"
+    },
+    {
+     "title": "2 lb / Espresso grind",
+     "option1": "2 lb",
+     "option2": "Espresso grind",
+     "price": 4200,
+     "sku": "HW-GUA-2LB-ES",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "guatemala-huehuetenango-2lb.png"
+    }
+   ],
+   "tags": [
+    "Single Origin",
+    "Roast: Medium",
+    "Process: Washed",
+    "Subscribable",
+    "Note: Milk chocolate",
+    "Note: Toasted almond",
+    "Note: Orange peel",
+    "Sweetness: 4",
+    "Acidity: 2",
+    "Body: 4",
+    "Code: GT 04",
+    "Colour: #66734F"
+   ],
+   "body_html": "<p>Milk chocolate and toasted almond, with a twist of orange peel. The one to give someone who says they like coffee that tastes like coffee.</p><p>From a cooperative of 90 small farms in the dry, high valleys of Huehuetenango. Warm days and cold nights give a dense bean that takes a medium roast beautifully. Excellent as espresso and in a French press.</p><ul><li><strong>Tasting notes:</strong> Milk chocolate, Toasted almond, Orange peel</li><li><strong>Origin:</strong> La Libertad, Huehuetenango, Guatemala</li><li><strong>Producer:</strong> Asociaci\u00f3n de Caficultores La Libertad</li><li><strong>Altitude:</strong> 1,600\u20131,800 m</li><li><strong>Variety:</strong> Bourbon, Caturra</li><li><strong>Process:</strong> Washed</li><li><strong>Roast:</strong> Medium</li></ul><p><strong>How we brew it:</strong> French press \u00b7 30 g to 500 g \u00b7 4:00, then plunge slowly</p>",
+   "images": [
+    "guatemala-huehuetenango-1.png",
+    "guatemala-huehuetenango-2.jpg",
+    "guatemala-huehuetenango-open.jpg",
+    "guatemala-huehuetenango-side.jpg",
+    "guatemala-huehuetenango-hand.jpg",
+    "brew-guatemala.jpg",
+    "guatemala-huehuetenango-3.jpg",
+    "guatemala-huehuetenango-2lb.png"
+   ],
+   "image_alts": [
+    "Guatemala Huehuetenango La Libertad, 12 oz bag",
+    "Guatemala Huehuetenango La Libertad with a cup and the flavours in its notes: milk chocolate, toasted almond, orange peel",
+    "A bag of GT 04 Guatemala and its beans",
+    "The GT 04 bag turned to show its side gusset and tin tie",
+    "A 12 oz bag of GT 04 Guatemala held in hand",
+    "Brewing GT 04 Guatemala as a pour-over with the stoneware dripper",
+    "The GT 04 label up close: origin skyline, notes and roast date",
+    "Guatemala Huehuetenango La Libertad, 2 lb bag"
+   ],
+   "options": [
+    "Size",
+    "Grind"
+   ]
+  },
+  {
+   "handle": "hearthside-house-blend",
+   "key": "hearthside",
+   "code": "HW 05",
+   "title": "Hearthside House Blend",
+   "type": "Blend",
+   "roast": "Medium-dark",
+   "process": "Washed + natural",
+   "origin": "Colombia, Guatemala, Ethiopia",
+   "altitude": "1,600\u20132,100 m",
+   "variety": "Seasonal components",
+   "producer": "Our three longest-running partners",
+   "notes": [
+    "Dark chocolate",
+    "Brown sugar",
+    "Dried cherry"
+   ],
+   "price": 17,
+   "price2": 38,
+   "band": "#3A3937",
+   "accent": "#D9B79A",
+   "lede": "The blend we built for the morning pot: dark chocolate, brown sugar and a little dried cherry. Never bitter, never boring.",
+   "body": "Two washed coffees for structure and a natural Ethiopian for a touch of fruit. We adjust the recipe each season to keep the cup the same, and we roast it every Tuesday and ship it Wednesday, so it is never more than a day old when it leaves.",
+   "brew": "Auto drip \u00b7 60 g per litre \u00b7 or espresso, 18 g in, 38 g out",
+   "sweet": 5,
+   "acid": 2,
+   "body_lvl": 5,
+   "variants": [
+    {
+     "title": "12 oz / Whole bean",
+     "option1": "12 oz",
+     "option2": "Whole bean",
+     "price": 1700,
+     "sku": "HW-HEA-12OZ-WH",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "12 oz / Pour-over grind",
+     "option1": "12 oz",
+     "option2": "Pour-over grind",
+     "price": 1700,
+     "sku": "HW-HEA-12OZ-PO",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "12 oz / Espresso grind",
+     "option1": "12 oz",
+     "option2": "Espresso grind",
+     "price": 1700,
+     "sku": "HW-HEA-12OZ-ES",
+     "available": true,
+     "inventory_quantity": 120
+    },
+    {
+     "title": "2 lb / Whole bean",
+     "option1": "2 lb",
+     "option2": "Whole bean",
+     "price": 3800,
+     "sku": "HW-HEA-2LB-WH",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "hearthside-house-blend-2lb.png"
+    },
+    {
+     "title": "2 lb / Pour-over grind",
+     "option1": "2 lb",
+     "option2": "Pour-over grind",
+     "price": 3800,
+     "sku": "HW-HEA-2LB-PO",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "hearthside-house-blend-2lb.png"
+    },
+    {
+     "title": "2 lb / Espresso grind",
+     "option1": "2 lb",
+     "option2": "Espresso grind",
+     "price": 3800,
+     "sku": "HW-HEA-2LB-ES",
+     "available": true,
+     "inventory_quantity": 40,
+     "image": "hearthside-house-blend-2lb.png"
+    }
+   ],
+   "tags": [
+    "Blend",
+    "Roast: Medium-dark",
+    "Process: Washed + natural",
+    "Subscribable",
+    "Note: Dark chocolate",
+    "Note: Brown sugar",
+    "Note: Dried cherry",
+    "Sweetness: 5",
+    "Acidity: 2",
+    "Body: 5",
+    "Code: HW 05",
+    "Colour: #3A3937"
+   ],
+   "body_html": "<p>The blend we built for the morning pot: dark chocolate, brown sugar and a little dried cherry. Never bitter, never boring.</p><p>Two washed coffees for structure and a natural Ethiopian for a touch of fruit. We adjust the recipe each season to keep the cup the same, and we roast it every Tuesday and ship it Wednesday, so it is never more than a day old when it leaves.</p><ul><li><strong>Tasting notes:</strong> Dark chocolate, Brown sugar, Dried cherry</li><li><strong>Origin:</strong> Colombia, Guatemala, Ethiopia</li><li><strong>Producer:</strong> Our three longest-running partners</li><li><strong>Altitude:</strong> 1,600\u20132,100 m</li><li><strong>Variety:</strong> Seasonal components</li><li><strong>Process:</strong> Washed + natural</li><li><strong>Roast:</strong> Medium-dark</li></ul><p><strong>How we brew it:</strong> Auto drip \u00b7 60 g per litre \u00b7 or espresso, 18 g in, 38 g out</p>",
+   "images": [
+    "hearthside-house-blend-1.png",
+    "hearthside-house-blend-2.jpg",
+    "hearthside-house-blend-open.jpg",
+    "hearthside-house-blend-side.jpg",
+    "hearthside-house-blend-hand.jpg",
+    "brew-hearthside.jpg",
+    "hearthside-house-blend-3.jpg",
+    "hearthside-house-blend-2lb.png"
+   ],
+   "image_alts": [
+    "Hearthside House Blend, 12 oz bag",
+    "Hearthside House Blend with a cup and the flavours in its notes: dark chocolate, brown sugar, dried cherry",
+    "A bag of HW 05 Hearthside and its beans",
+    "The HW 05 bag turned to show its side gusset and tin tie",
+    "A 12 oz bag of HW 05 Hearthside held in hand",
+    "Brewing HW 05 Hearthside as a pour-over with the stoneware dripper",
+    "The HW 05 label up close: origin skyline, notes and roast date",
+    "Hearthside House Blend, 2 lb bag"
+   ],
+   "options": [
+    "Size",
+    "Grind"
+   ]
+  },
+  {
+   "handle": "pour-over-kit",
+   "title": "The Pour-Over Kit",
+   "type": "Brew Gear",
+   "price": 64,
+   "compare": 78,
+   "lede": "Everything you need for a better morning cup, with a bag of your choice. Saves $14 against buying it all separately.",
+   "body": "Inside: our stoneware dripper (made for us by Fern Hill Pottery in Black Mountain, NC), 100 unbleached cone filters, a 600 ml glass server, and a 12 oz bag of any coffee we roast, whole bean (or ground to order: tell us how in the order note). Comes with a printed brew card. The dripper is glazed in a speckled oatmeal white and fits most mugs.",
+   "includes": [
+    "Stoneware dripper, size 02",
+    "100 unbleached filters",
+    "600 ml glass server",
+    "12 oz bag of your choice",
+    "Printed brew card",
+    "Gift-ready box"
+   ],
+   "card": [
+    "20 g of coffee, ground like coarse sea salt",
+    "Rinse the filter with hot water, then pour it away",
+    "Bloom: 50 g of water at 95 \u00b0C, wait 40 seconds",
+    "Pour in slow circles up to 320 g by 1:45",
+    "Let it draw down; done at about 2:45"
+   ],
+   "variants": [
+    {
+     "title": "Ethiopia Guji Hambela",
+     "option1": "Ethiopia Guji Hambela",
+     "price": 6400,
+     "compare_at_price": 7800,
+     "sku": "HW-KIT-ETH",
+     "available": true,
+     "inventory_quantity": 25,
+     "image": "pour-over-kit-ethiopia.jpg"
+    },
+    {
+     "title": "Kenya Nyeri Gatomboya AA",
+     "option1": "Kenya Nyeri Gatomboya AA",
+     "price": 6400,
+     "compare_at_price": 7800,
+     "sku": "HW-KIT-KEN",
+     "available": true,
+     "inventory_quantity": 25,
+     "image": "pour-over-kit-kenya.jpg"
+    },
+    {
+     "title": "Colombia Huila El Mirador",
+     "option1": "Colombia Huila El Mirador",
+     "price": 6400,
+     "compare_at_price": 7800,
+     "sku": "HW-KIT-COL",
+     "available": true,
+     "inventory_quantity": 25,
+     "image": "pour-over-kit-colombia.jpg"
+    },
+    {
+     "title": "Guatemala Huehuetenango La Libertad",
+     "option1": "Guatemala Huehuetenango La Libertad",
+     "price": 6400,
+     "compare_at_price": 7800,
+     "sku": "HW-KIT-GUA",
+     "available": true,
+     "inventory_quantity": 25,
+     "image": "pour-over-kit-guatemala.jpg"
+    },
+    {
+     "title": "Hearthside House Blend",
+     "option1": "Hearthside House Blend",
+     "price": 6400,
+     "compare_at_price": 7800,
+     "sku": "HW-KIT-HEA",
+     "available": true,
+     "inventory_quantity": 25,
+     "image": "pour-over-kit-hearthside.jpg"
+    }
+   ],
+   "tags": [
+    "Brew Gear",
+    "Bundle",
+    "Gift"
+   ],
+   "body_html": "<p>Everything you need for a better morning cup, with a bag of your choice. Saves $14 against buying it all separately.</p><p>Inside: our stoneware dripper (made for us by Fern Hill Pottery in Black Mountain, NC), 100 unbleached cone filters, a 600 ml glass server, and a 12 oz bag of any coffee we roast, whole bean (or ground to order: tell us how in the order note). Comes with a printed brew card. The dripper is glazed in a speckled oatmeal white and fits most mugs.</p><ul><li>Stoneware dripper, size 02</li><li>100 unbleached filters</li><li>600 ml glass server</li><li>12 oz bag of your choice</li><li>Printed brew card</li><li>Gift-ready box</li></ul><h2>The brew card</h2><ol><li>20 g of coffee, ground like coarse sea salt</li><li>Rinse the filter with hot water, then pour it away</li><li>Bloom: 50 g of water at 95 \u00b0C, wait 40 seconds</li><li>Pour in slow circles up to 320 g by 1:45</li><li>Let it draw down; done at about 2:45</li></ol>",
+   "images": [
+    "pour-over-kit-ethiopia.jpg",
+    "brew-ethiopia.jpg",
+    "ethiopia-guji-hambela-3.jpg",
+    "pour-over-kit-kenya.jpg",
+    "brew-kenya.jpg",
+    "kenya-nyeri-gatomboya-3.jpg",
+    "pour-over-kit-colombia.jpg",
+    "brew-colombia.jpg",
+    "colombia-huila-el-mirador-3.jpg",
+    "pour-over-kit-guatemala.jpg",
+    "brew-guatemala.jpg",
+    "guatemala-huehuetenango-3.jpg",
+    "pour-over-kit-hearthside.jpg",
+    "brew-hearthside.jpg",
+    "hearthside-house-blend-3.jpg",
+    "cone-filters-1.jpg"
+   ],
+   "image_alts": [
+    "The Pour-Over Kit with a bag of Ethiopia Guji Hambela",
+    "Brewing Ethiopia Guji Hambela with the stoneware dripper and glass server",
+    "The label of the Ethiopia Guji Hambela bag in the kit, up close",
+    "The Pour-Over Kit with a bag of Kenya Nyeri Gatomboya AA",
+    "Brewing Kenya Nyeri Gatomboya AA with the stoneware dripper and glass server",
+    "The label of the Kenya Nyeri Gatomboya AA bag in the kit, up close",
+    "The Pour-Over Kit with a bag of Colombia Huila El Mirador",
+    "Brewing Colombia Huila El Mirador with the stoneware dripper and glass server",
+    "The label of the Colombia Huila El Mirador bag in the kit, up close",
+    "The Pour-Over Kit with a bag of Guatemala Huehuetenango La Libertad",
+    "Brewing Guatemala Huehuetenango La Libertad with the stoneware dripper and glass server",
+    "The label of the Guatemala Huehuetenango La Libertad bag in the kit, up close",
+    "The Pour-Over Kit with a bag of Hearthside House Blend",
+    "Brewing Hearthside House Blend with the stoneware dripper and glass server",
+    "The label of the Hearthside House Blend bag in the kit, up close",
+    "The 100 unbleached cone filters that come in the kit"
+   ],
+   "notes": [],
+   "options": [
+    "Coffee"
+   ]
+  },
+  {
+   "handle": "tasting-flight",
+   "title": "The Tasting Flight",
+   "type": "Sampler",
+   "price": 24,
+   "cost": 9.5,
+   "grams": 400,
+   "qty": 80,
+   "sku": "FLIGHT",
+   "grinds": true,
+   "category": "Food, Beverages & Tobacco > Beverages > Coffee",
+   "tags": [
+    "Sampler",
+    "Gift",
+    "Note: Blueberry",
+    "Note: Blackcurrant",
+    "Note: Red apple"
+   ],
+   "notes": [
+    "Blueberry",
+    "Blackcurrant",
+    "Red apple"
+   ],
+   "alt": "The Tasting Flight: three 4 oz bags of Hearthwood coffee",
+   "lede": "Three 4 oz bags, three ways coffee can taste: Ethiopia Guji, Kenya Nyeri and Colombia El Mirador, light to medium. The easy way to find your coffee.",
+   "body": "Each bag makes about six cups. A printed card walks you through the three side by side, and the price of the flight comes off your first full bag if you write to us with your favourite.",
+   "variants": [
+    {
+     "title": "Whole bean",
+     "option1": "Whole bean",
+     "price": 2400,
+     "sku": "HW-FLIGHT-WH",
+     "available": true,
+     "inventory_quantity": 80
+    },
+    {
+     "title": "Pour-over grind",
+     "option1": "Pour-over grind",
+     "price": 2400,
+     "sku": "HW-FLIGHT-PO",
+     "available": true,
+     "inventory_quantity": 80
+    },
+    {
+     "title": "Espresso grind",
+     "option1": "Espresso grind",
+     "price": 2400,
+     "sku": "HW-FLIGHT-ES",
+     "available": true,
+     "inventory_quantity": 80
+    }
+   ],
+   "body_html": "<p>Three 4 oz bags, three ways coffee can taste: Ethiopia Guji, Kenya Nyeri and Colombia El Mirador, light to medium. The easy way to find your coffee.</p><p>Each bag makes about six cups. A printed card walks you through the three side by side, and the price of the flight comes off your first full bag if you write to us with your favourite.</p>",
+   "images": [
+    "tasting-flight-1.jpg"
+   ],
+   "options": [
+    "Grind"
+   ]
+  },
+  {
+   "handle": "hand-burr-grinder",
+   "title": "Hand Burr Grinder",
+   "type": "Brew Gear",
+   "price": 65,
+   "cost": 28,
+   "grams": 620,
+   "qty": 30,
+   "sku": "GRINDER",
+   "category": "Home & Garden > Kitchen & Dining > Kitchen Appliances > Coffee Grinders",
+   "tags": [
+    "Brew Gear"
+   ],
+   "alt": "Hand burr grinder in walnut and steel",
+   "lede": "Steel conical burrs, a walnut handle and 30 click settings. Grinding right before you brew is the biggest upgrade you can make for the price.",
+   "body": "Holds 30 g, enough for a large pour-over. One full turn of the dial covers French press to espresso. Comes apart without tools for cleaning.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "option1": "Default Title",
+     "price": 6500,
+     "sku": "HW-GRINDER",
+     "available": true,
+     "inventory_quantity": 30
+    }
+   ],
+   "body_html": "<p>Steel conical burrs, a walnut handle and 30 click settings. Grinding right before you brew is the biggest upgrade you can make for the price.</p><p>Holds 30 g, enough for a large pour-over. One full turn of the dial covers French press to espresso. Comes apart without tools for cleaning.</p>",
+   "images": [
+    "hand-burr-grinder-1.jpg"
+   ],
+   "notes": [],
+   "options": [
+    "Title"
+   ]
+  },
+  {
+   "handle": "cone-filters",
+   "title": "Unbleached Cone Filters, 100",
+   "type": "Brew Gear",
+   "price": 8,
+   "cost": 2.4,
+   "grams": 180,
+   "qty": 200,
+   "sku": "FILTERS",
+   "category": "Home & Garden > Kitchen & Dining > Kitchen Tools & Utensils > Coffee Filters",
+   "tags": [
+    "Brew Gear",
+    "Add-on"
+   ],
+   "alt": "A stack of unbleached size 02 cone filters",
+   "lede": "Size 02 paper filters, unbleached and compostable. They fit our dripper and most cone brewers.",
+   "body": "Rinse once with hot water before you brew to warm the dripper and wash out the paper taste. One hundred to a box.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "option1": "Default Title",
+     "price": 800,
+     "sku": "HW-FILTERS",
+     "available": true,
+     "inventory_quantity": 200
+    }
+   ],
+   "body_html": "<p>Size 02 paper filters, unbleached and compostable. They fit our dripper and most cone brewers.</p><p>Rinse once with hot water before you brew to warm the dripper and wash out the paper taste. One hundred to a box.</p>",
+   "images": [
+    "cone-filters-1.jpg"
+   ],
+   "notes": [],
+   "options": [
+    "Title"
+   ]
+  },
+  {
+   "handle": "stoneware-mug",
+   "title": "Fern Hill Stoneware Mug",
+   "type": "Brew Gear",
+   "price": 22,
+   "cost": 9,
+   "grams": 420,
+   "qty": 45,
+   "sku": "MUG",
+   "category": "Home & Garden > Kitchen & Dining > Tableware > Drinkware > Mugs",
+   "tags": [
+    "Brew Gear",
+    "Gift"
+   ],
+   "alt": "Speckled oatmeal stoneware mug",
+   "lede": "Thrown for us by Fern Hill Pottery in Black Mountain, NC, in the same speckled oatmeal glaze as our dripper. Holds 12 oz.",
+   "body": "Each mug is a little different. Dishwasher safe; we would still wash it by hand.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "option1": "Default Title",
+     "price": 2200,
+     "sku": "HW-MUG",
+     "available": true,
+     "inventory_quantity": 45
+    }
+   ],
+   "body_html": "<p>Thrown for us by Fern Hill Pottery in Black Mountain, NC, in the same speckled oatmeal glaze as our dripper. Holds 12 oz.</p><p>Each mug is a little different. Dishwasher safe; we would still wash it by hand.</p>",
+   "images": [
+    "stoneware-mug-1.jpg"
+   ],
+   "notes": [],
+   "options": [
+    "Title"
+   ]
+  },
+  {
+   "handle": "roasters-choice-sample",
+   "title": "Roaster's Choice, 2 oz",
+   "type": "Gift",
+   "price": 0,
+   "cost": 1.2,
+   "grams": 57,
+   "qty": 300,
+   "sku": "GIFT-2OZ",
+   "category": "Food, Beverages & Tobacco > Beverages > Coffee",
+   "tags": [
+    "Gift with purchase"
+   ],
+   "alt": "A small 2 oz sample bag of this week's roast",
+   "lede": "A 2 oz bag of whatever we are most excited about this week. Free with orders over the gift threshold.",
+   "body": "Added to your bag automatically when your order reaches the threshold. Not sold on its own.",
+   "variants": [
+    {
+     "title": "Default Title",
+     "option1": "Default Title",
+     "price": 0,
+     "sku": "HW-GIFT-2OZ",
+     "available": true,
+     "inventory_quantity": 300
+    }
+   ],
+   "body_html": "<p>A 2 oz bag of whatever we are most excited about this week. Free with orders over the gift threshold.</p><p>Added to your bag automatically when your order reaches the threshold. Not sold on its own.</p>",
+   "images": [
+    "roasters-choice-sample-1.jpg"
+   ],
+   "notes": [],
+   "options": [
+    "Title"
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "handle": "all-coffee",
+   "title": "All Coffee",
+   "description": "Every coffee we are roasting this season."
+  },
+  {
+   "handle": "single-origins",
+   "title": "Single Origins",
+   "description": "One farm or one cooperative, one season. Roasted to show where it is from."
+  },
+  {
+   "handle": "house-blend",
+   "title": "Blends",
+   "description": "Built for the morning pot and the espresso machine."
+  },
+  {
+   "handle": "brew-gear",
+   "title": "Brew Gear",
+   "description": "The few tools we actually use at the roastery."
+  },
+  {
+   "handle": "subscribable",
+   "title": "Subscribe & Save",
+   "description": "Every coffee you can get on a schedule, 10% off."
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+<div class="page-width section">
+  <p><a class="link" href="{{ routes.account_url }}">← Back to account</a></p>
+  <h1>Order {{ order.name }}</h1>
+  <p class="muted">Placed {{ order.created_at | date: '%B %-d, %Y' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+  {%- for line_item in order.line_items -%}
+    <div class="cart-item" style="grid-template-columns:1fr auto auto"><span>{{ line_item.title }}</span><span>× {{ line_item.quantity }}</span><span class="price">{{ line_item.final_line_price | money }}</span></div>
+  {%- endfor -%}
+  <div class="cart-summary__row" style="margin-top:1.5rem"><strong>Total</strong><strong>{{ order.total_price | money }}</strong></div>
+</div>

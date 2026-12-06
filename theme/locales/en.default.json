@@ -1,0 +1,5 @@
+{
+  "general": { "cart": "Bag", "search": "Search", "account": "Account", "skip": "Skip to content" },
+  "products": { "add_to_cart": "Add to bag", "sold_out": "Sold out", "subscribe": "Start subscription" },
+  "cart": { "empty": "Your bag is empty", "checkout": "Check out" }
+}

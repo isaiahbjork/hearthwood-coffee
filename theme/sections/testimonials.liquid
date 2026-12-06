@@ -1,0 +1,40 @@
+<section class="section{% if section.settings.alt_background %} section--alt{% endif %}">
+  <div class="page-width">
+    <div class="reviews-head" data-reveal>
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.score != blank -%}
+        <div class="reviews-score"><strong>{{ section.settings.score }}</strong><span class="mono muted">{{ section.settings.score_label }}</span></div>
+      {%- endif -%}
+    </div>
+    <div class="reviews">
+      {%- for block in section.blocks -%}
+        <figure class="review" data-reveal {{ block.shopify_attributes }}>
+          <div class="review__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>&ldquo;{{ block.settings.quote }}&rdquo;</p>
+          <footer>{{ block.settings.author }}</footer>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "class": "section-testimonials",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From the people drinking it" },
+    { "type": "text", "id": "score", "label": "Score", "info": "Your real average from your reviews app, e.g. 4.8. Leave empty to hide it." },
+    { "type": "text", "id": "score_label", "label": "Score label", "info": "e.g. Average of 120 reviews" },
+    { "type": "checkbox", "id": "alt_background", "label": "Alternate background", "default": false }
+  ],
+  "blocks": [
+    { "type": "review", "name": "Review", "limit": 3, "settings": [ { "type": "textarea", "id": "quote", "label": "Quote", "default": "The best coffee I have had at home." }, { "type": "text", "id": "author", "label": "Author", "default": "Customer" } ] }
+  ],
+  "presets": [ { "name": "Testimonials" } ]
+}
+{% endschema %}

@@ -1,0 +1,25 @@
+<section class="section section--dark quote-band">
+  <div class="page-width{% if section.settings.image != blank %} quote-band__grid{% endif %}">
+    <div data-reveal>
+      <blockquote>{{ section.settings.quote }}</blockquote>
+      <cite>{{ section.settings.author }}</cite>
+    </div>
+    {%- if section.settings.image != blank -%}
+      <div class="quote-band__media" data-reveal-img>{{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 36vw, 100vw', widths: '480, 640, 800, 1000', alt: section.settings.image.alt, style: section.settings.position }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Quote band",
+  "class": "section-quote",
+  "settings": [
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "We would rather sell you less coffee that is better than more coffee that is fine." },
+    { "type": "text", "id": "author", "label": "Author", "default": "Nell & Marcus, founders" },
+    { "type": "image_picker", "id": "image", "label": "Photo (optional)" },
+    { "type": "text", "id": "position", "label": "Photo crop focus (CSS)", "info": "Optional, e.g. object-position: 30% 50%" }
+  ],
+  "presets": [ { "name": "Quote band" } ]
+}
+{% endschema %}

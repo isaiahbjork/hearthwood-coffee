@@ -1,0 +1,46 @@
+{%- comment -%} The label system laid flat: one label per coffee, with what the code means. {%- endcomment -%}
+<section class="section section--line">
+  <div class="page-width">
+    <div class="section-head" data-reveal>
+      <div>
+        <h2>{{ section.settings.heading }}</h2>
+        <div class="lede">{{ section.settings.text }}</div>
+      </div>
+    </div>
+    <ul class="spread" role="list" data-stagger>
+      {%- for block in section.blocks -%}
+        <li class="spread__item" {{ block.shopify_attributes }} data-reveal>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 18vw, 44vw', widths: '320, 480, 640, 800', alt: block.settings.image.alt }}
+          {%- endif -%}
+          <p class="spread__cap"><span class="code" style="--c: {{ block.settings.colour }}">{{ block.settings.code }}</span> {{ block.settings.caption }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <dl class="spread__key">
+      <div><dt>The letters</dt><dd>The country's two-letter code. HW is our house blend.</dd></div>
+      <div><dt>The number</dt><dd>Its place on the roast scale this season, 01 lightest to 05 darkest.</dd></div>
+      <div><dt>The skyline</dt><dd>The real ridgeline where it grows, from satellite elevation data, with its growing altitude dashed.</dd></div>
+      <div><dt>The stamp</dt><dd>The Tuesday it was roasted, stamped by hand on the morning it ships.</dd></div>
+    </dl>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Label spread",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The labels" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Five coffees, one system. Each label carries a code you can order by, the colour you will find it by, and the skyline of the place it comes from.</p>" }
+  ],
+  "blocks": [
+    { "type": "label", "name": "Label", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Label image" },
+      { "type": "text", "id": "code", "label": "Code", "default": "ET 01" },
+      { "type": "color", "id": "colour", "label": "Colour", "default": "#5F7891" },
+      { "type": "text", "id": "caption", "label": "Caption", "default": "Ethiopia Guji Hambela" }
+    ] }
+  ],
+  "presets": [ { "name": "Label spread" } ]
+}
+{% endschema %}

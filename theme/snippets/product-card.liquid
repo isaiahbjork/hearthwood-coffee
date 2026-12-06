@@ -1,0 +1,75 @@
+{%- comment -%}
+  Accepts: product, eager (load the image eagerly), low_priority (fetch the image after the page's main image; the hero's line-up uses it).
+  Coffees (tagged "Code: ET 01" and "Colour: #5F7891") show their bag cut out, standing on a card in the coffee's colour
+  and breaking out of its top edge. Everything else shows its photo. Facts come from tags in products.csv.
+{%- endcomment -%}
+{%- liquid
+  assign process = ''
+  assign roast = ''
+  assign code = ''
+  assign colour = ''
+  assign status = ''
+  for tag in product.tags
+    if tag contains 'Process: '
+      assign process = tag | remove: 'Process: '
+    elsif tag contains 'Roast: '
+      assign roast = tag | remove: 'Roast: ' | replace: '-', '‑' | append: ' roast'
+    elsif tag contains 'Code: '
+      assign code = tag | remove: 'Code: '
+    elsif tag contains 'Colour: '
+      assign colour = tag | remove: 'Colour: '
+    endif
+  endfor
+  if product.tags contains 'Bundle'
+    assign saved = product.compare_at_price | minus: product.price | money_without_trailing_zeros
+    assign status = 'Bundle, save ' | append: saved
+  elsif product.tags contains 'Bestseller'
+    assign status = 'Bestseller'
+  elsif product.tags contains 'Back in stock'
+    assign status = 'Back in stock'
+  endif
+  assign load = 'lazy'
+  if eager
+    assign load = 'eager'
+  endif
+  assign prio = 'auto'
+  if low_priority
+    assign prio = 'low'
+  endif
+  assign open_media = nil
+  if code != blank
+    for m in product.media
+      if m.alt contains 'and its beans'
+        assign open_media = m
+        break
+      endif
+    endfor
+  endif
+-%}
+<a href="{{ product.url }}" class="card{% if code != blank %} card--bag{% endif %}"{% if colour != blank %} style="--c: {{ colour }}"{% endif %} data-reveal>
+  <div class="card__media">
+    {%- if code != blank -%}
+      <span class="card__field" aria-hidden="true"></span>
+      {{ product.featured_media | image_url: width: 640 | image_tag: loading: load, fetchpriority: prio, sizes: '(min-width: 1180px) 15vw, (min-width: 750px) 26vw, 52vw', widths: '320, 480, 640, 800', alt: product.featured_media.alt, class: 'card__bag' }}
+      {%- if open_media -%}
+        <img class="card__open" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="800" height="993" sizes="(min-width: 1180px) 22vw, 30vw" data-hover-src="{{ open_media | image_url: width: 640 }}" data-hover-srcset="{{ open_media | image_url: width: 480 }} 480w, {{ open_media | image_url: width: 640 }} 640w, {{ open_media | image_url: width: 800 }} 800w">
+      {%- endif -%}
+    {%- elsif product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: loading: load, sizes: '(min-width: 1180px) 20vw, (min-width: 990px) 30vw, 60vw', widths: '480, 640, 800, 1200', alt: product.featured_media.alt }}
+      {%- if product.media[1] -%}
+        {{ product.media[1] | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 1180px) 20vw, (min-width: 990px) 30vw, 60vw', widths: '480, 640, 800, 1200', alt: '', class: 'card__alt' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </div>
+  <div class="card__head">
+    <span class="card__meta">{%- if code != blank -%}<span class="code">{{ code }}</span>{%- endif -%}{%- if status != blank -%}<span class="card__status">{{ status }}</span>{%- endif -%}</span>
+    <h3 class="card__title">{{ product.title }}</h3>
+  </div>
+  {% render 'tasting-notes', product: product, style: 'inline' %}
+  <div class="card__row">
+    <span>{% if process != blank %}<span class="card__proc">{{ process }}{% if roast != blank %} · {% endif %}</span>{% endif %}{{ roast }}{% if process == blank and roast == blank %}{{ product.type }}{% endif %}</span>
+    {% render 'price', product: product %}
+  </div>
+</a>

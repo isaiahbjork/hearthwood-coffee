@@ -1,0 +1,33 @@
+<section class="section{% if section.settings.alt_background %} section--alt{% endif %}">
+  <div class="page-width">
+    <div class="section-head" data-reveal><div>{%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}<h2>{{ section.settings.heading }}</h2></div></div>
+    <div class="timeline" data-stagger>
+      {%- for block in section.blocks -%}
+        <div class="timeline__item" data-reveal {{ block.shopify_attributes }}>
+          <div class="timeline__year">{{ block.settings.year }}</div>
+          <h3>{{ block.settings.title }}</h3>
+          <p class="muted">{{ block.settings.text }}</p>
+          {%- if block.settings.image != blank -%}
+            <div class="timeline__img" data-reveal-img>{{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 90vw', widths: '480, 640, 800', alt: block.settings.image.alt }}</div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Timeline",
+  "class": "section-timeline",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Ten years in" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How we got here" },
+    { "type": "checkbox", "id": "alt_background", "label": "Alternate background", "default": true }
+  ],
+  "blocks": [
+    { "type": "moment", "name": "Moment", "limit": 8, "settings": [ { "type": "text", "id": "year", "label": "Year", "default": "2016" }, { "type": "text", "id": "title", "label": "Title", "default": "First roast" }, { "type": "textarea", "id": "text", "label": "Text" }, { "type": "image_picker", "id": "image", "label": "Photo (optional)" } ] }
+  ],
+  "presets": [ { "name": "Timeline" } ]
+}
+{% endschema %}

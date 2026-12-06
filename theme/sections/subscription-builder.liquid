@@ -1,0 +1,244 @@
+{%- comment -%}
+  Subscription builder: coffee → size and grind → cadence, with a live price per delivery and the next roast date.
+  Adds the chosen variant with its selling plan through the AJAX cart (window.HW from theme.js), then opens the bag.
+  Without JavaScript the form posts to /cart/add with the same fields.
+  Until the shop has a selling plan (Shopify Subscriptions app) it runs one-time: coffee, size and grind, Add to bag,
+  and no cadence, saving or roast schedule is promised.
+{%- endcomment -%}
+{%- liquid
+  assign coll = section.settings.collection
+  assign has_plans = false
+  for p in coll.products limit: 6
+    if p.selling_plan_groups.size > 0
+      assign has_plans = true
+      break
+    endif
+  endfor
+-%}
+<section class="section" id="subscribe">
+  <div class="page-width builder">
+    <div class="builder__media">
+      {%- liquid
+        assign p0 = coll.products.first
+        assign c0 = '#5F7891'
+        assign k0 = ''
+        for tag in p0.tags
+          if tag contains 'Colour: '
+            assign c0 = tag | remove: 'Colour: '
+          elsif tag contains 'Code: '
+            assign k0 = tag | remove: 'Code: '
+          endif
+        endfor
+      -%}
+      <div class="builder__stage" data-builder-stage style="--c: {{ c0 }}">
+        <span class="builder__field" aria-hidden="true"></span>
+        {%- if p0.featured_media -%}
+          {{ p0.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 30vw, 70vw', widths: '480, 640, 800', alt: p0.featured_media.alt, class: 'builder__bag', data-stage-bag: '' }}
+        {%- endif -%}
+        <span class="builder__chips" aria-hidden="true"><span class="code" data-stage-code>{{ k0 }}</span><span class="chip" data-stage-size>12 oz · 340 g</span><span class="chip" data-stage-grind>Whole bean</span></span>
+      </div>
+      {%- if has_plans -%}
+      <div class="builder__roasts">
+        <span class="mono muted">Your first three roasts</span>
+        <div class="builder__stamps" data-stage-dates aria-live="polite"><span class="stamp">Tue</span><span class="stamp">Tue</span><span class="stamp">Tue</span></div>
+      </div>
+      {%- endif -%}
+    </div>
+
+    <div class="builder__main">
+      <div data-reveal>
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+        <div class="lede">{{ section.settings.text }}</div>
+      </div>
+
+      {%- if coll != blank and coll.products.size > 0 -%}
+        <form class="builder__form" action="{{ routes.cart_add_url }}" method="post" data-builder style="margin-top:2.4rem">
+          <script type="application/json" data-builder-data>
+            [
+              {%- assign sep = false -%}
+              {%- for p in coll.products limit: 6 -%}
+                {%- if p.selling_plan_groups.size > 0 or has_plans == false -%}
+                  {%- if sep -%},{%- endif -%}{%- assign sep = true -%}
+                  {
+                    "handle": {{ p.handle | json }},
+                    {%- liquid
+                      assign pc = ''
+                      assign pk = ''
+                      for tag in p.tags
+                        if tag contains 'Colour: '
+                          assign pc = tag | remove: 'Colour: '
+                        elsif tag contains 'Code: '
+                          assign pk = tag | remove: 'Code: '
+                        endif
+                      endfor
+                    -%}
+                    "bag": {{ p.featured_media | image_url: width: 640 | json }},
+                    {%- assign big = p.variants | where: 'option1', '2 lb' | first -%}
+                    {%- if big.featured_media -%}"bag2": {{ big.featured_media | image_url: width: 640 | json }}, "alt2": {{ big.featured_media.alt | json }},{%- endif -%}
+                    "colour": {{ pc | json }}, "code": {{ pk | json }},
+                    "alt": {{ p.featured_media.alt | json }},
+                    "variants": {{ p.variants | json }},
+                    "plans": [
+                      {%- for plan in p.selling_plan_groups.first.selling_plans -%}
+                        { "id": {{ plan.id }}, "name": {{ plan.name | json }}, "pct": {% if plan.price_adjustments.size > 0 and plan.price_adjustments.first.value_type == 'percentage' %}{{ plan.price_adjustments.first.value }}{% else %}0{% endif %} }{% unless forloop.last %},{% endunless %}
+                      {%- endfor -%}
+                    ]
+                  }
+                {%- endif -%}
+              {%- endfor -%}
+            ]
+          </script>
+
+          <fieldset class="step">
+            <legend><b>Your coffee</b><span class="mono">01 / {% if has_plans %}03{% else %}02{% endif %}</span></legend>
+            <div class="choices">
+              {%- assign picked = false -%}
+              {%- for p in coll.products limit: 6 -%}
+                {%- if p.selling_plan_groups.size > 0 or has_plans == false -%}
+                  <label class="choice">
+                    <input type="radio" name="hw-coffee" value="{{ p.handle }}"{% unless picked %} checked{% endunless %}>{%- assign picked = true -%}
+                    {{ p.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', widths: '480', sizes: '44px', alt: '' }}
+                    <span class="choice__name">{{ p.title }}{% render 'tasting-notes', product: p, style: 'inline' %}</span>
+                    <span class="choice__tick" aria-hidden="true"></span>
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend><b>Size and grind</b><span class="mono">02 / {% if has_plans %}03{% else %}02{% endif %}</span></legend>
+            <div class="seg" style="--n:2;margin-bottom:.5rem" data-builder-sizes>
+              <label><input type="radio" name="hw-size" value="12 oz" checked><span>12 oz bag<small>About 20 cups</small></span></label>
+              <label><input type="radio" name="hw-size" value="2 lb"><span>2 lb bag<small>About 50 cups</small></span></label>
+            </div>
+            <div class="seg" style="--n:3">
+              <label><input type="radio" name="hw-grind" value="Whole bean" checked><span>Whole bean</span></label>
+              <label><input type="radio" name="hw-grind" value="Pour-over grind"><span>Pour-over</span></label>
+              <label><input type="radio" name="hw-grind" value="Espresso grind"><span>Espresso</span></label>
+            </div>
+          </fieldset>
+
+          {%- if has_plans -%}
+          <fieldset class="step">
+            <legend><b>How often</b><span class="mono">03 / 03</span></legend>
+            <div class="seg" style="--n:3" data-builder-plans>
+              {%- assign p0 = coll.products.first -%}
+              {%- for plan in p0.selling_plan_groups.first.selling_plans -%}
+                {%- assign weeks = plan.name | remove: 'Deliver every ' | remove: 'Every ' -%}
+                <label><input type="radio" name="selling_plan" value="{{ plan.id }}" data-plan-index="{{ forloop.index0 }}"{% if plan.name contains '2 weeks' %} checked{% endif %}><span>{{ weeks | capitalize }}<small>{% if plan.name contains '2 weeks' %}Most chosen{% elsif plan.name contains '4' %}Light drinker{% else %}Daily pot{% endif %}</small></span></label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+          {%- else -%}
+            {%- if request.design_mode -%}<p class="builder__note muted">Editor note: install Shopify Subscriptions and give these coffees a selling plan to add the cadence step, the saving and the roast schedule. Until then the builder adds a one-time bag.</p>{%- endif -%}
+          {%- endif -%}
+
+          <input type="hidden" name="id" value="{{ p0.selected_or_first_available_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <div class="builder__total" aria-live="polite">
+            {%- if has_plans -%}
+            <div class="builder__price" data-builder-price>{{ p0.price | times: 90 | divided_by: 100 | money_without_trailing_zeros }}<s>{{ p0.price | money_without_trailing_zeros }}</s></div>
+            <div class="builder__per">per delivery<br><span data-builder-save>Save 10%</span></div>
+            <p class="builder__next">First bag roasts <strong data-roast-date>{{ settings.roast_days }}</strong>, ships the next day. Free shipping on every delivery.</p>
+            {%- else -%}
+            <div class="builder__price" data-builder-price>{{ p0.price | money_without_trailing_zeros }}</div>
+            <div class="builder__per">per bag<br><span data-builder-save></span></div>
+            <p class="builder__next">Subscriptions open soon. For now this adds one bag: it roasts <strong data-roast-date>{{ settings.roast_days }}</strong> and ships the next day, free over {{ settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros }}.</p>
+            {%- endif -%}
+          </div>
+          <button type="submit" class="button button--full" data-builder-add>{% if has_plans %}Start my subscription{% else %}Add to bag{% endif %} <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          {%- if has_plans -%}<div class="builder__fine"><span>Skip or pause online</span><span>Swap coffees any time</span><span>Cancel in two clicks</span></div>{%- endif -%}
+        </form>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var form = document.querySelector('[data-builder]'); if (!form) return;
+    var data = []; try { data = JSON.parse(form.querySelector('[data-builder-data]').textContent); } catch (e) { return; }
+    if (!data.length) return;
+    var val = function (n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : null; };
+    var money = function (c) { return '$' + (Math.round(c) / 100).toFixed(2).replace(/\.00$/, ''); };
+    function current() {
+      var p = data.filter(function (x) { return x.handle === val('hw-coffee'); })[0] || data[0];
+      var size = val('hw-size'), grind = val('hw-grind');
+      var v = p.variants.filter(function (x) { return x.option1 === size && x.option2 === grind; })[0] || p.variants[0];
+      var planInput = form.querySelector('input[name="selling_plan"]:checked');
+      var plan = p.plans.length ? (p.plans[planInput ? +planInput.getAttribute('data-plan-index') : 0] || p.plans[0]) : null; // null: one-time
+      return { p: p, v: v, plan: plan };
+    }
+    function paint() {
+      var c = current(), pct = c.plan ? c.plan.pct : 0; var each = Math.round(c.v.price * (100 - pct) / 100);
+      form.querySelector('input[name="id"]').value = c.v.id;
+      var planInput = form.querySelector('input[name="selling_plan"]:checked'); if (planInput && c.plan) planInput.value = c.plan.id;
+      form.querySelector('[data-builder-price]').innerHTML = money(each) + (pct ? '<s>' + money(c.v.price) + '</s>' : '');
+      form.querySelector('[data-builder-save]').textContent = pct ? 'Save ' + money(c.v.price - each) : '';
+    }
+    var stage = document.querySelector('[data-builder-stage]'), bag = stage && stage.querySelector('[data-stage-bag]');
+    function swap() {
+      var c = current(); if (!stage) return;
+      stage.style.setProperty('--c', c.p.colour); stage.querySelector('[data-stage-code]').textContent = c.p.code;
+      // the 2 lb bag carries its own label (2 LB · 907 G): its photo is the 2 lb variant's image
+      var big = val('hw-size') === '2 lb' && c.p.bag2, src = big ? c.p.bag2 : c.p.bag, key = c.p.handle + (big ? '/2lb' : '');
+      if (!bag || bag.getAttribute('data-handle') === key) return;
+      var next = new Image(); next.src = src;
+      var go = function () { bag.classList.add('is-swapping'); setTimeout(function () { bag.removeAttribute('srcset'); bag.src = src; bag.alt = big ? c.p.alt2 : c.p.alt; bag.setAttribute('data-handle', key); bag.classList.remove('is-swapping'); }, 200); };
+      if (next.complete) go(); else next.onload = go;
+    }
+    function stageDetails() {
+      if (!stage) return;
+      var size = val('hw-size'), grind = val('hw-grind');
+      stage.classList.toggle('is-big', size === '2 lb');
+      stage.querySelector('[data-stage-size]').textContent = size === '2 lb' ? '2 lb · 907 g' : '12 oz · 340 g';
+      stage.querySelector('[data-stage-grind]').textContent = grind === 'Whole bean' ? 'Whole bean' : 'Ground for ' + grind.replace(' grind', '').toLowerCase();
+      var box = document.querySelector('[data-stage-dates]'), s = window.HW_SCHEDULE && window.HW_SCHEDULE();
+      var c = current();
+      if (!box || !s || !c.plan) return;
+      var m = /(\d+)\s*week/.exec(c.plan.name), weeks = m ? +m[1] : 1;
+      var f = function (t) { return new Date(t).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', day: '2-digit', month: 'short' }).replace(',', ''); };
+      box.innerHTML = [0, 1, 2].map(function (i) { return '<span class="stamp"><small>' + (i ? '+' + weeks * i + ' wk' : 'First') + '</small><b>' + f(s.later ? s.later(s.roast + i * weeks * 7 * 864e5) : s.roast + i * weeks * 7 * 864e5) + '</b></span>'; }).join('');
+    }
+    if (bag) bag.setAttribute('data-handle', data[0].handle);
+    document.addEventListener('DOMContentLoaded', stageDetails);
+    // Each step is a single choice, so a tap on it moves on: the next step (or the button) is brought into view when it is not already.
+    // Only for taps and clicks; arrowing through the options with the keyboard never moves the page.
+    var tapped = 0, calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    form.addEventListener('pointerdown', function () { tapped = Date.now(); });
+    function advance(input) {
+      var step = input.closest('.step'); if (!step || Date.now() - tapped > 900) return;
+      var groups = step.querySelectorAll('.choices, .seg');
+      if (input.closest('.choices, .seg') !== groups[groups.length - 1]) return;
+      var next = step.nextElementSibling;
+      var target = next && next.classList.contains('step') ? next : form.querySelector('[data-builder-add]');
+      if (target && target.scrollIntoView) target.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    }
+    form.addEventListener('change', function (e) { paint(); stageDetails(); if (e.target.name === 'hw-coffee' || e.target.name === 'hw-size') swap(); advance(e.target); }); paint();
+    form.addEventListener('submit', function (e) {
+      if (!window.HW) return; e.preventDefault();
+      var c = current(), btn = form.querySelector('[data-builder-add]'); if (btn.getAttribute('aria-busy') === 'true') return; btn.setAttribute('aria-busy', 'true');
+      var item = { id: c.v.id, quantity: 1 }; if (c.plan) item.selling_plan = c.plan.id;
+      window.HW.add([item]).then(function () { return window.HW.stamp ? window.HW.stamp(btn) : null; }).then(function () { window.HW.open(); })
+        .catch(function () { form.submit(); }).then(function () { btn.removeAttribute('aria-busy'); });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Subscription builder",
+  "class": "section-builder",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Coffees to offer", "info": "Products need a selling plan (Shopify Subscriptions app)." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "caption", "label": "Image caption", "default": "Delivered every 1, 2 or 4 weeks" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Hearthwood subscription" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your standing order." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Choose a coffee, a size and how often. Every bag is roasted on Tuesday and shipped on Wednesday, 10% under the shelf price.</p>" }
+  ],
+  "presets": [ { "name": "Subscription builder" } ]
+}
+{% endschema %}

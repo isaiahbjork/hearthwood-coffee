@@ -1,0 +1,10 @@
+{%- comment -%} Rendered only through the product recommendations endpoint (intent=complementary) for the "Pairs with" block. {%- endcomment -%}
+{%- if recommendations.performed and recommendations.products_count > 0 -%}
+  <ul class="pairs__list" role="list">
+    {%- for p in recommendations.products limit: 3 -%}{% render 'pair-item', product: p %}{%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Pairs recommendations", "class": "section-pairs-recommendations", "settings": [] }
+{% endschema %}

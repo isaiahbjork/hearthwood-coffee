@@ -1,0 +1,261 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Hearthwood",
+    "theme_version": "2.0.0",
+    "theme_author": "Isaiah B.",
+    "theme_documentation_url": "https://isaiahbjork.github.io/hearthwood-coffee/",
+    "theme_support_url": "https://isaiahbjork.github.io/hearthwood-coffee/"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background (paper)",
+        "default": "#F1EEE8"
+      },
+      {
+        "type": "color",
+        "id": "color_background_alt",
+        "label": "Alternate background",
+        "default": "#E6E1D6"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text (ink)",
+        "default": "#1B1A17"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent (ember)",
+        "info": "The roast stamp, button hover and focus ring.",
+        "default": "#AD4524"
+      },
+      {
+        "type": "color",
+        "id": "color_sage",
+        "label": "Success (moss)",
+        "default": "#56653F"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1440
+      },
+      {
+        "type": "range",
+        "id": "button_radius",
+        "label": "Button corner radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 2
+      }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Leave empty to show the text wordmark."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 80,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "default": 180
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Cart and offers",
+    "settings": [
+      {
+        "type": "range",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "min": 0,
+        "max": 150,
+        "step": 5,
+        "unit": "$",
+        "default": 45,
+        "info": "Keep this equal to your free-shipping rate in Settings → Shipping. The cart reward bar uses it as the first milestone."
+      },
+      {
+        "type": "text",
+        "id": "cart_note_label",
+        "label": "Cart note label",
+        "default": "Gift note or grind request"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_gift_message",
+        "label": "Offer a gift message in the cart",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Shipping schedule",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Drives the order cutoff countdown on product pages and the delivery estimate in the cart. Orders placed before the cutoff (the day before a roast day) go into that roast."
+      },
+      {
+        "type": "text",
+        "id": "roast_days",
+        "label": "Roast days",
+        "default": "Tuesday",
+        "info": "Comma-separated weekday names, e.g. Tuesday, Friday"
+      },
+      {
+        "type": "range",
+        "id": "cutoff_hour",
+        "label": "Cutoff hour, the day before roasting",
+        "min": 0,
+        "max": 23,
+        "step": 1,
+        "default": 14,
+        "info": "24-hour clock in the time zone below. 14 = 2 pm."
+      },
+      {
+        "type": "select",
+        "id": "timezone",
+        "label": "Roastery time zone",
+        "default": "America/New_York",
+        "options": [
+          {
+            "value": "America/New_York",
+            "label": "Eastern (ET)"
+          },
+          {
+            "value": "America/Chicago",
+            "label": "Central (CT)"
+          },
+          {
+            "value": "America/Denver",
+            "label": "Mountain (MT)"
+          },
+          {
+            "value": "America/Los_Angeles",
+            "label": "Pacific (PT)"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "ship_offset",
+        "label": "Ships this many days after roasting",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "transit_min",
+        "label": "Delivery, fastest (business days)",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "transit_max",
+        "label": "Delivery, slowest (business days)",
+        "min": 1,
+        "max": 14,
+        "step": 1,
+        "default": 5
+      },
+      {
+        "type": "textarea",
+        "id": "closed_dates",
+        "label": "Closed dates",
+        "default": "2026-12-29, 2027-01-05",
+        "info": "YYYY-MM-DD, comma-separated. A roast day on a closed date moves to the next roast day; shipping and delivery skip closed dates and weekends."
+      }
+    ]
+  },
+  {
+    "name": "Product page",
+    "settings": [
+      {
+        "type": "range",
+        "id": "low_stock_threshold",
+        "label": "Show a low-stock line at or below",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "qty",
+        "default": 10,
+        "info": "Uses the real inventory of the selected variant (tracked by Shopify, 'continue selling' off). 0 turns it off."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_payment_icons",
+        "label": "Show accepted payment icons",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Subscriptions",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Subscriptions use selling plans from the free Shopify Subscriptions app. The product page shows a plan picker whenever a product has selling plans."
+      },
+      {
+        "type": "text",
+        "id": "subscription_badge",
+        "label": "Subscription badge text",
+        "default": "Subscribe & save 10%"
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      }
+    ]
+  }
+]

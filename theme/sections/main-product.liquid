@@ -1,0 +1,425 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- liquid
+  assign code = ''
+  assign colour = ''
+  assign roast = ''
+  assign process = ''
+  assign lvl_sweet = 0
+  assign lvl_acid = 0
+  assign lvl_body = 0
+  for tag in product.tags
+    if tag contains 'Code: '
+      assign code = tag | remove: 'Code: '
+    elsif tag contains 'Colour: '
+      assign colour = tag | remove: 'Colour: '
+    elsif tag contains 'Roast: '
+      assign roast = tag | remove: 'Roast: '
+    elsif tag contains 'Process: '
+      assign process = tag | remove: 'Process: '
+    elsif tag contains 'Sweetness: '
+      assign lvl_sweet = tag | remove: 'Sweetness: ' | plus: 0
+    elsif tag contains 'Acidity: '
+      assign lvl_acid = tag | remove: 'Acidity: ' | plus: 0
+    elsif tag contains 'Body: '
+      assign lvl_body = tag | remove: 'Body: ' | plus: 0
+    endif
+  endfor
+  case roast
+    when 'Light'
+      assign lvl_roast = 1
+    when 'Medium-light'
+      assign lvl_roast = 2
+    when 'Medium'
+      assign lvl_roast = 3
+    when 'Medium-dark'
+      assign lvl_roast = 4
+    else
+      assign lvl_roast = 5
+  endcase
+  assign lot = code | remove: ' '
+-%}
+{%- assign plan_discount = 0 -%}
+{%- if product.selling_plan_groups.size > 0 -%}
+  {%- assign first_plan = product.selling_plan_groups.first.selling_plans.first -%}
+  {%- if first_plan.price_adjustments.size > 0 and first_plan.price_adjustments.first.value_type == 'percentage' -%}
+    {%- assign plan_discount = first_plan.price_adjustments.first.value -%}
+  {%- endif -%}
+{%- endif -%}
+
+<section class="page-width product{% if code != blank %} product--coffee{% endif %}"{% if colour != blank %} style="--c: {{ colour }}"{% endif %}>
+  {%- liquid
+    assign grouped_gallery = false
+    unless product.has_only_default_variant
+      for media in product.media
+        for v in product.variants
+          if v.title.size > 8 and media.alt contains v.title
+            assign grouped_gallery = true
+            break
+          endif
+        endfor
+        if grouped_gallery
+          break
+        endif
+      endfor
+    endunless
+  -%}
+  <div class="product__gallery{% unless grouped_gallery %} product__gallery--grid{% endunless %}" data-gallery>
+    {%- comment -%} A photo whose alt text names a variant (the kit's box and pour-over for each coffee) belongs to that variant: only the chosen variant's photos show. {%- endcomment -%}
+    {%- assign shown = 0 -%}
+    {%- comment -%} The 2 lb bag photo (alt "..., 2 lb bag", the 2 lb variants' image) is not a gallery photo: it replaces the bag on the stage when 2 lb is chosen. {%- endcomment -%}
+    {%- assign big_media = nil -%}
+    {%- for media in product.media -%}{%- if media.alt contains '2 lb bag' -%}{%- assign big_media = media -%}{%- endif -%}{%- endfor -%}
+    {%- for media in product.media -%}
+      {%- if media.alt contains '2 lb bag' -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign media_variant = ''
+        unless product.has_only_default_variant
+          for v in product.variants
+            if v.title.size > 8 and media.alt contains v.title
+              assign media_variant = v.id
+              break
+            endif
+          endfor
+        endunless
+        assign hide = false
+        if media_variant != '' and media_variant != current_variant.id
+          assign hide = true
+        endif
+        assign img_loading = 'lazy'
+        assign img_priority = 'low'
+        if shown == 0 and hide == false
+          assign img_loading = 'eager'
+          assign img_priority = 'high'
+        endif
+        unless hide
+          assign shown = shown | plus: 1
+        endunless
+      -%}
+      {%- if forloop.first and code != blank -%}
+        <div class="is-main product__stage">
+          <span class="product__field" aria-hidden="true"></span>
+          {%- comment -%} The bag is 84% of the stage's height, so it is well under the stage's width: sizes says so and phones fetch the 480 file. {%- endcomment -%}
+          {%- assign is_big = false -%}{%- if big_media and current_variant.option1 == '2 lb' -%}{%- assign is_big = true -%}{%- endif -%}
+          {%- if big_media -%}
+            {%- assign small_cls = 'product__bag' -%}{%- if is_big -%}{%- assign small_cls = 'product__bag is-off' -%}{%- endif -%}
+            {%- assign big_cls = 'product__bag is-off' -%}{%- if is_big -%}{%- assign big_cls = 'product__bag' -%}{%- endif -%}
+            {{ media | image_url: width: 1000 | image_tag: loading: img_loading, fetchpriority: img_priority, sizes: '(min-width: 990px) 32vw, 58vw', widths: '320, 480, 640, 800, 1000', alt: media.alt, class: small_cls, data-bag-size: '12 oz' }}
+            {{ big_media | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 32vw, 58vw', widths: '320, 480, 640, 800, 1000', alt: big_media.alt, class: big_cls, data-bag-size: '2 lb' }}
+          {%- else -%}
+            {{ media | image_url: width: 1000 | image_tag: loading: img_loading, fetchpriority: img_priority, sizes: '(min-width: 990px) 32vw, 58vw', widths: '320, 480, 640, 800, 1000', alt: media.alt, class: 'product__bag' }}
+          {%- endif -%}
+          <span class="product__stagecap mono" aria-hidden="true" data-stagecap="{{ code }}">{{ code }} · {{ current_variant.option1 | default: '12 oz' }} · roasted to order</span>
+        </div>
+      {%- else -%}
+        {%- liquid
+          assign wide = false
+          if forloop.first == false and media.aspect_ratio > 1.2
+            assign wide = true
+          endif
+          assign img_sizes = '(min-width: 990px) 24vw, 86vw'
+          if forloop.first or wide or grouped_gallery
+            assign img_sizes = '(min-width: 990px) 48vw, 86vw'
+          endif
+        -%}
+        <div class="{% if forloop.first %}is-main{% endif %}{% if wide %} is-wide{% endif %}"{% if media_variant != '' %} data-media-variant="{{ media_variant }}"{% endif %}{% if hide %} hidden{% endif %}>
+          {{ media | image_url: width: 1600 | image_tag: loading: img_loading, fetchpriority: img_priority, sizes: img_sizes, widths: '480, 640, 800, 1000, 1200, 1600', alt: media.alt }}
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div class="is-main">{{ 'product-1' | placeholder_svg_tag }}</div>
+    {%- endfor -%}
+  </div>
+
+  <div class="product__info" data-product-info>
+    <nav class="product__crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a> /
+      {%- if collection -%}<a href="{{ collection.url }}"> {{ collection.title }}</a>{%- else -%}<a href="{{ routes.all_products_collection_url }}"> Shop</a>{%- endif %} /
+      <span>{{ product.title }}</span>
+    </nav>
+    {%- if code != blank -%}
+      <div class="plabel">
+        <div class="plabel__top">
+          <span class="code code--big">{{ code }}</span>
+          <span class="plabel__lot mono">Lot W26-{{ lot }}<br>{{ product.type }} · {{ process }}</span>
+        </div>
+        <h1 class="product__title">{{ product.title }}</h1>
+        <div class="plabel__meta">
+          {% render 'rating', product: product %}
+          {%- for tag in product.tags -%}
+            {%- assign tag_down = tag | downcase -%}
+            {%- if section.settings.badge_tags contains tag_down -%}<span class="card__status">{{ tag }}</span>{%- endif -%}
+          {%- endfor -%}
+        </div>
+        {% render 'tasting-notes', product: product %}
+        <p class="plabel__lede">{{ product.description | split: '</p>' | first | strip_html | strip }}</p>
+      </div>
+    {%- else -%}
+      <div class="product__eyebrow">
+        <span class="eyebrow">{{ product.type }}</span>
+        {%- for tag in product.tags -%}
+          {%- assign tag_down = tag | downcase -%}
+          {%- if section.settings.badge_tags contains tag_down -%}<span class="card__status">{{ tag }}</span>{%- endif -%}
+        {%- endfor -%}
+      </div>
+      <h1 class="product__title">{{ product.title }}</h1>
+      {% render 'rating', product: product %}
+      {% render 'tasting-notes', product: product %}
+    {%- endif -%}
+    {%- liquid
+      assign desc = product.description
+      assign desc_intro = desc
+      assign desc_after = ''
+      assign spec_items = ''
+      if desc contains '<ul>'
+        assign desc_intro = desc | split: '<ul>' | first
+        assign desc_after = desc | split: '</ul>' | last
+        assign spec_items = desc | split: '<ul>' | last | split: '</ul>' | first | split: '<li>'
+      endif
+      assign has_spec = false
+      for item in spec_items
+        if item contains ':'
+          assign has_spec = true
+        endif
+      endfor
+    -%}
+    <div class="product__price" data-price>
+      {{ current_variant.price | money_without_trailing_zeros }}
+      {%- if current_variant.compare_at_price > current_variant.price -%} <s>{{ current_variant.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+    </div>
+
+    {%- form 'product', product, data-product-form: '', data-plan-discount: plan_discount -%}
+      <script type="application/json" data-variants>{{ product.variants | json }}</script>
+      {%- comment -%} Real scarcity: only variants at or below the low-stock setting are listed, with their actual inventory. {%- endcomment -%}
+      <script type="application/json" data-low-stock>
+        {
+          {%- assign first_low = true -%}
+          {%- for v in product.variants -%}
+            {%- if settings.low_stock_threshold > 0 and v.inventory_management == 'shopify' and v.inventory_policy == 'deny' and v.inventory_quantity > 0 and v.inventory_quantity <= settings.low_stock_threshold -%}
+              {%- unless first_low %},{% endunless -%}"{{ v.id }}": {{ v.inventory_quantity }}{%- assign first_low = false -%}
+            {%- endif -%}
+          {%- endfor -%}
+        }
+      </script>
+      <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+      <div class="installments">{{ form | payment_terms }}</div>
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <fieldset class="pills" data-option>
+            <legend>{{ option.name }}</legend>
+            {%- for value in option.values -%}
+              <label class="pill"><input type="radio" name="option-{{ option.position }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}><span>{{ value }}</span></label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endfor -%}
+        {%- if section.settings.show_size_tip -%}
+          <p class="size-tip" data-size-tip hidden></p>
+        {%- endif -%}
+      {%- endunless -%}
+
+      {%- if product.selling_plan_groups.size > 0 -%}
+        <input type="hidden" name="selling_plan" value="">
+        <fieldset class="plans">
+          <legend class="visually-hidden">Purchase options</legend>
+          <label class="plan">
+            <input type="radio" name="purchase_type" value="onetime"{% if product.requires_selling_plan == false %} checked{% endif %}>
+            <span class="plan__title">One-time purchase</span>
+            <span data-once-price>{{ current_variant.price | money_without_trailing_zeros }}</span>
+          </label>
+          <label class="plan">
+            <input type="radio" name="purchase_type" value="subscription"{% if product.requires_selling_plan %} checked{% endif %}>
+            <span>
+              <span class="plan__title">Subscribe &amp; save <span class="plan__badge">{{ plan_discount }}% off</span></span>
+              <span class="plan__sub">{{ section.settings.subscription_text }}</span>
+              <select data-plan-select aria-label="Delivery frequency">
+                {%- for group in product.selling_plan_groups -%}
+                  {%- for plan in group.selling_plans -%}<option value="{{ plan.id }}">{{ plan.name }}</option>{%- endfor -%}
+                {%- endfor -%}
+              </select>
+            </span>
+            <span data-sub-price>{%- assign keep_pct = 100 | minus: plan_discount -%}{{ current_variant.price | times: keep_pct | divided_by: 100 | money_without_trailing_zeros }}</span>
+          </label>
+        </fieldset>
+      {%- endif -%}
+
+      <p class="stock-line" data-stock role="status" hidden></p>
+      <button type="submit" class="button button--full" data-main-atc{% unless current_variant.available %} disabled{% endunless %}>
+        {%- if current_variant.available -%}Add to bag{%- else -%}Sold out{%- endif -%}
+      </button>
+      {%- if section.settings.show_dynamic_checkout -%}
+        <div class="dynamic-checkout">{{ form | payment_button }}</div>
+      {%- endif -%}
+    {%- endform -%}
+
+    {%- if section.settings.show_cutoff -%}
+      <div class="cutoff-row">
+        {%- if code != blank -%}<span class="stamp stamp--inline"><small>Next roast</small><b data-roast-date>{{ settings.roast_days }}</b></span>{%- endif -%}
+        <p class="cutoff" data-cutoff>{{ section.settings.cutoff_fallback }}</p>
+      </div>
+    {%- endif -%}
+
+    {%- liquid
+      assign trust_count = 0
+      for block in section.blocks
+        if block.type == 'trust'
+          assign trust_count = trust_count | plus: 1
+        endif
+      endfor
+    -%}
+    {%- if trust_count > 0 -%}
+      <ul class="trust" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'trust' -%}
+            <li {{ block.shopify_attributes }}>
+              {% render 'icon-trust', icon: block.settings.icon %}
+              <span><strong>{{ block.settings.title }}</strong>
+              {%- if block.settings.icon == 'delivery' -%}<span data-delivery>{{ block.settings.text }}</span>{%- else -%}<span>{{ block.settings.text }}</span>{%- endif -%}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if code != blank -%}
+      <div class="pcoffee">
+        <h2 class="pcoffee__h mono">The coffee</h2>
+        <div class="plabel__field" data-draw>{% render 'skyline', code: code %}</div>
+        <dl class="pips">
+          <div><dt>Roast</dt><dd class="pips__row" style="--v: {{ lvl_roast }}"><i></i><i></i><i></i><i></i><i></i></dd><dd class="pips__val">{{ roast }}</dd></div>
+          <div><dt>Acidity</dt><dd class="pips__row" style="--v: {{ lvl_acid }}"><i></i><i></i><i></i><i></i><i></i></dd><dd class="pips__val">{{ lvl_acid }} / 5</dd></div>
+          <div><dt>Sweetness</dt><dd class="pips__row" style="--v: {{ lvl_sweet }}"><i></i><i></i><i></i><i></i><i></i></dd><dd class="pips__val">{{ lvl_sweet }} / 5</dd></div>
+          <div><dt>Body</dt><dd class="pips__row" style="--v: {{ lvl_body }}"><i></i><i></i><i></i><i></i><i></i></dd><dd class="pips__val">{{ lvl_body }} / 5</dd></div>
+        </dl>
+      </div>
+    {%- endif -%}
+    {%- comment -%} The back of the label: the spec table, our recipe and this coffee's roast profile. {%- endcomment -%}
+    {%- if has_spec -%}
+      <dl class="spec">
+        {%- for item in spec_items -%}
+          {%- assign t = item | strip_html | strip -%}
+          {%- if t contains ':' -%}
+            {%- assign k = t | split: ':' | first | strip -%}
+            {%- unless k == 'Tasting notes' -%}
+              <div><dt>{{ k }}</dt><dd>{{ t | remove_first: k | remove_first: ':' | strip }}</dd></div>
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign recipe = desc_after | strip_html | strip -%}
+        {%- if recipe contains 'How we brew it:' -%}
+          <div class="spec__wide"><dt>Our recipe</dt><dd>{{ recipe | remove: 'How we brew it:' | strip }}</dd></div>
+        {%- endif -%}
+      </dl>
+    {%- endif -%}
+    {%- if code != blank -%}{% render 'roast-curve', level: lvl_roast, code: code %}{%- endif -%}
+
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'starter' -%}
+          {%- assign starter = block.settings.product -%}
+          {%- if starter != blank and starter.id != product.id and product.type != 'Brew Gear' -%}
+            <p class="starter" {{ block.shopify_attributes }}>
+              {{ block.settings.text }} <a href="{{ starter.url }}" class="link">{{ starter.title }}, {{ starter.price | money_without_trailing_zeros }}</a>
+            </p>
+          {%- endif -%}
+        {%- when 'pairs' -%}
+          {% render 'pairs-with', block: block, product: product %}
+      {%- endcase -%}
+    {%- endfor -%}
+
+
+
+    <div class="product__assurance">
+      {%- for block in section.blocks -%}{%- if block.type == 'assurance' -%}<div {{ block.shopify_attributes }}>{{ block.settings.text }}</div>{%- endif -%}{%- endfor -%}
+    </div>
+
+    <div class="details">
+      <details open>
+        <summary>{% if product.type == 'Brew Gear' %}About it{% else %}About this coffee{% endif %}</summary>
+        <div class="rte">{% if has_spec %}{{ desc_intro }}{% else %}{{ product.description }}{% endif %}</div>
+      </details>
+
+      <details>
+        <summary>Shipping &amp; freshness</summary>
+        <div class="rte"><p>{{ section.settings.shipping_text }}</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.sticky_atc -%}
+  <div class="sticky-atc" data-sticky-atc hidden>
+    <div class="sticky-atc__info">
+      <span class="sticky-atc__title">{% if code != blank %}{{ code }} · {{ product.title | split: ' ' | first }}{% else %}{{ product.title }}{% endif %}</span>
+      <span class="sticky-atc__price" data-sticky-price>{{ current_variant.price | money_without_trailing_zeros }}</span>
+    </div>
+    <button type="button" class="button button--accent" data-sticky-button>Add to bag</button>
+  </div>
+{%- endif -%}
+<script type="application/json" id="HWProductCard">
+  {
+    "handle": {{ product.handle | json }},
+    "title": {{ product.title | json }},
+    "url": {{ product.url | json }},
+    "price": {{ product.price_min | json }},
+    "varies": {{ product.price_varies | json }},
+    "type": {{ product.type | json }},
+    "image": {{ product.featured_media | image_url: width: 600 | json }}
+  }
+</script>
+
+{%- if product.selected_or_first_available_variant.featured_media -%}
+  {%- assign seo_media = product.selected_or_first_available_variant.featured_media -%}
+{%- else -%}
+  {%- assign seo_media = product.featured_media -%}
+{%- endif -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "description": {{ product.description | strip_html | json }},
+    {%- if seo_media -%}"image": [{{ seo_media | image_url: width: 1200 | prepend: 'https:' | json }}],{%- endif -%}
+    "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "price": {{ current_variant.price | divided_by: 100.0 | json }},
+      "availability": "https://schema.org/{% if current_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+      "url": {{ request.origin | append: product.url | json }}
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Product information",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "text", "id": "badge_tags", "label": "Tags shown as badges", "default": "bestseller, back in stock", "info": "Lower-case, comma-separated product tags." },
+    { "type": "checkbox", "id": "show_size_tip", "label": "Show the per-ounce saving of the larger size", "default": true },
+    { "type": "text", "id": "subscription_text", "label": "Subscription line", "default": "Ships the day after roasting. Skip or cancel any time." },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show express checkout button", "default": true },
+    { "type": "checkbox", "id": "show_cutoff", "label": "Show order cutoff countdown", "default": true, "info": "Uses Theme settings → Shipping schedule." },
+    { "type": "text", "id": "cutoff_fallback", "label": "Cutoff text without JavaScript", "default": "Roasted Tuesday, ships Wednesday." },
+    { "type": "checkbox", "id": "sticky_atc", "label": "Sticky add-to-bag bar on mobile", "default": true },
+    { "type": "textarea", "id": "shipping_text", "label": "Shipping text", "default": "We roast every Tuesday and ship on Wednesday, so your coffee leaves us the day after roasting. Free US shipping over $45. Coffee is at its best between 5 and 30 days after the roast date printed on the bag." }
+  ],
+  "blocks": [
+    { "type": "trust", "name": "Risk reversal item", "limit": 3, "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "guarantee", "options": [ { "value": "guarantee", "label": "Guarantee" }, { "value": "returns", "label": "Returns" }, { "value": "delivery", "label": "Delivery (shows the live estimate)" }, { "value": "leaf", "label": "Leaf" } ] },
+      { "type": "text", "id": "title", "label": "Title", "default": "Taste guarantee" },
+      { "type": "text", "id": "text", "label": "Text", "default": "Not for you? We replace it." }
+    ] },
+    { "type": "pairs", "name": "Pairs with", "limit": 1, "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Pairs well with" },
+      { "type": "product_list", "id": "products", "label": "Products", "limit": 3, "info": "A product's custom.pairs_with metafield (list of products) wins. Leave empty to use Shopify's complementary recommendations (Search & Discovery app)." }
+    ] },
+    { "type": "starter", "name": "Smaller start link", "limit": 1, "settings": [
+      { "type": "text", "id": "text", "label": "Text", "default": "Not ready for a full bag? Start with" },
+      { "type": "product", "id": "product", "label": "Product" }
+    ] },
+    { "type": "assurance", "name": "Assurance line", "limit": 4, "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Roasted to order" } ] }
+  ]
+}
+{% endschema %}

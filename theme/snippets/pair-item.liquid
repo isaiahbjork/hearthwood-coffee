@@ -1,0 +1,25 @@
+{%- comment -%}
+  One-tap add row used by "Pairs with" and its recommendations fallback. Accepts: product, for_product (optional: the page's
+  product; a bundle with a variant named after it, like the kit's coffee, defaults to that variant and shows its photo)
+{%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+{%- if for_product -%}
+  {%- for x in product.variants -%}
+    {%- if x.title == for_product.title and x.available -%}{%- assign v = x -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign thumb = v.featured_media | default: product.featured_media -%}
+<li class="pair">
+  <a href="{{ product.url }}" class="pair__media" tabindex="-1" aria-hidden="true">
+    {%- if thumb -%}
+      {{ thumb | image_url: width: 160 | image_tag: loading: 'lazy', width: 64, height: 64, sizes: '48px', widths: '160, 320, 480', alt: '' }}
+    {%- endif -%}
+  </a>
+  <span class="pair__text">
+    <a href="{{ product.url }}" class="pair__title">{{ product.title }}</a>
+    <span class="pair__meta">{{ v.price | money_without_trailing_zeros }}{% unless product.has_only_default_variant %} · {{ v.title }}{% endunless %}</span>
+  </span>
+  {%- if v.available -%}
+    <button type="button" class="pair__add" data-quick-add="{{ v.id }}" aria-label="Add {{ product.title | escape }} to your bag">Add</button>
+  {%- endif -%}
+</li>

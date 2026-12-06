@@ -1,0 +1,20 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Your {{ shop.name }} gift card</title>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body style="--color-bg:#F4EDE1;--color-ink:#2B1D16;--color-accent:#C2603D;--color-bg-alt:#EADFCC;--radius:40px">
+    <div class="password"><div>
+      <span class="eyebrow">{{ shop.name }}</span>
+      <h1>{{ gift_card.initial_value | money_without_trailing_zeros }} gift card</h1>
+      <p class="lede" style="margin:0 auto 1.5rem">Use this code at checkout:</p>
+      <p style="font:600 1.6rem/1 monospace;letter-spacing:.1em">{{ gift_card.code | format_code }}</p>
+      {%- if gift_card.expired or gift_card.enabled == false -%}<p>This gift card is no longer active.</p>{%- endif -%}
+      <p style="margin-top:2rem"><a class="button" href="{{ shop.url }}">Shop coffee</a></p>
+    </div></div>
+  </body>
+</html>

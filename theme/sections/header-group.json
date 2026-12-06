@@ -1,0 +1,33 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": { "type": "announcement-bar", "settings": { "text": "Free US shipping over $45", "link": "", "show_roast": true } },
+    "header": { "type": "header", "settings": { "menu": "main-menu" } },
+    "cart-drawer": {
+      "type": "cart-drawer",
+      "blocks": {
+        "tier-ship": { "type": "shipping", "settings": { "label": "Free shipping" } },
+        "tier-gift": { "type": "gift", "settings": { "threshold": 65, "label": "Free 2 oz sample", "product": "roasters-choice-sample" } },
+        "tier-off": { "type": "discount", "settings": { "threshold": 90, "label": "15% off", "percent": 15 } }
+      },
+      "block_order": ["tier-ship", "tier-gift", "tier-off"],
+      "settings": {
+        "heading": "Your bag",
+        "addon_heading": "Goes with it",
+        "addon_pourover": "cone-filters",
+        "addon_default": "stoneware-mug",
+        "gap_products": ["cone-filters", "stoneware-mug", "tasting-flight", "colombia-huila-el-mirador", "hand-burr-grinder"],
+        "downsell_product": "tasting-flight",
+        "downsell_large": "2 lb",
+        "downsell_small": "12 oz",
+        "subscribe_switch": true,
+        "subscribe_types": "Single Origin, Blend",
+        "offer_code": "WELCOME10",
+        "offer_percent": 10,
+        "offer_minutes": 15
+      }
+    }
+  },
+  "order": ["announcement", "header", "cart-drawer"]
+}

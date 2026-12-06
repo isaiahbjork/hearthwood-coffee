@@ -1,0 +1,26 @@
+<section class="story-hero">
+  <div class="story-hero__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '800, 1200, 1600, 2400', alt: section.settings.image.alt }}
+    {%- endif -%}
+  </div>
+  <div class="page-width">
+    <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+    <h1>{{ section.settings.heading }}</h1>
+    <div class="lede">{{ section.settings.text }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story hero",
+  "class": "section-story-hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our story" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "It started with a broken roaster." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>And a garage in West Asheville.</p>" },
+    { "type": "image_picker", "id": "image", "label": "Image" }
+  ],
+  "presets": [ { "name": "Story hero" } ]
+}
+{% endschema %}

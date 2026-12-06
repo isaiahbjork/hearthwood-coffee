@@ -1,0 +1,117 @@
+{%- liquid
+  assign coded = 0
+  for p in collection.products
+    for tag in p.tags
+      if tag contains 'Code: '
+        assign coded = coded | plus: 1
+      endif
+    endfor
+  endfor
+-%}
+<section class="page-width collection-hero">
+  <div data-reveal>
+    <span class="eyebrow">{% if coded > 0 %}{{ section.settings.season }} · {{ coded }} {{ coded | pluralize: 'coffee', 'coffees' }}{% else %}Shop{% endif %}</span>
+    <h1>{{ collection.title }}</h1>
+  </div>
+  {%- if collection.description != blank -%}<div class="lede" data-reveal>{{ collection.description }}</div>{%- endif -%}
+</section>
+{%- if coded > 1 -%}
+  <div class="page-width">
+    <div class="roastrail" data-reveal>
+      <span class="roastrail__end mono">Light</span>
+      <ol class="roastrail__line" role="list">
+        {%- for p in collection.products -%}
+          {%- liquid
+            assign rc = ''
+            assign rcol = ''
+            for tag in p.tags
+              if tag contains 'Code: '
+                assign rc = tag | remove: 'Code: '
+              elsif tag contains 'Colour: '
+                assign rcol = tag | remove: 'Colour: '
+              endif
+            endfor
+            assign pos = rc | split: ' ' | last | plus: 0
+          -%}
+          {%- if rc != blank -%}
+            <li style="--pos: {{ pos }}; --c: {{ rcol }}"><a href="{{ p.url }}" aria-label="{{ rc }}, {{ p.title }}"><span class="code">{{ rc }}</span><span class="roastrail__name">{{ p.title | split: ' ' | first }}</span></a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+      <span class="roastrail__end mono">Dark</span>
+    </div>
+  </div>
+{%- endif -%}
+<div class="page-width">
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="collection-toolbar">
+      <nav class="filter-links" aria-label="Collections">
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- endfor -%}
+      </nav>
+      <span class="muted">{{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }}</span>
+    </div>
+    {%- liquid
+      assign cols = section.settings.columns | plus: 0
+      assign shown = collection.products.size
+      assign rem_d = shown | modulo: cols
+      assign span_d = cols | minus: rem_d
+      assign rem_m = shown | modulo: 2
+      assign span_m = 2 | minus: rem_m
+      comment
+        The closing tile sells the subscription, so it shows only where something in the grid can be subscribed to (not on Brew Gear).
+      endcomment
+      assign any_sub = false
+      for product in collection.products
+        if product.tags contains 'Subscribable'
+          assign any_sub = true
+          break
+        endif
+      endfor
+    -%}
+    <h2 class="visually-hidden">{{ collection.title }}: the products</h2>
+    <div class="grid grid--{{ section.settings.columns }}" style="padding-bottom:clamp(5rem,8vw,8rem)" data-stagger>
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product %}
+      {%- else -%}
+        <p class="empty">Nothing on the roaster here right now. <a class="link" href="{{ routes.all_products_collection_url }}">See everything</a>.</p>
+      {%- endfor -%}
+      {%- if section.settings.promo_heading != blank and shown > 0 and any_sub -%}
+        <a class="promo" href="{{ section.settings.promo_link }}" style="--span-d: {{ span_d }}; --span-m: {{ span_m }}" data-reveal>
+          <span class="promo__media">
+            {%- if section.settings.promo_image != blank -%}
+              {{ section.settings.promo_image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 66vw, 100vw', widths: '480, 800, 1200, 1600', alt: '' }}
+            {%- endif -%}
+          </span>
+          <span class="promo__text">
+            <span class="eyebrow">{{ section.settings.promo_eyebrow }}</span>
+            <span class="h3">{{ section.settings.promo_heading }}</span>
+            <span class="text-link">{{ section.settings.promo_link_label }} <span class="arrow" aria-hidden="true">&rarr;</span></span>
+            <span class="promo__dates" data-promo-dates aria-hidden="true"></span>
+          </span>
+        </a>
+      {%- endif -%}
+    </div>
+    {%- if paginate.pages > 1 -%}<div style="padding-bottom:4rem">{{ paginate | default_pagination }}</div>{%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "text", "id": "season", "label": "Season label", "default": "Winter line-up" },
+    { "type": "link_list", "id": "menu", "label": "Collection links" },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 4, "max": 24, "step": 4, "default": 12 },
+    { "type": "select", "id": "columns", "label": "Columns", "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ], "default": "3" },
+    { "type": "header", "content": "Closing tile", "info": "Fills the last row so the grid never ends on a gap." },
+    { "type": "image_picker", "id": "promo_image", "label": "Image" },
+    { "type": "text", "id": "promo_eyebrow", "label": "Eyebrow", "default": "Subscribe and save 10%" },
+    { "type": "text", "id": "promo_heading", "label": "Heading", "default": "Any of these, on a schedule." },
+    { "type": "text", "id": "promo_link_label", "label": "Link label", "default": "Build a subscription" },
+    { "type": "url", "id": "promo_link", "label": "Link" }
+  ]
+}
+{% endschema %}

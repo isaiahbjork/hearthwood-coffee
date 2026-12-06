@@ -1,0 +1,15 @@
+{%- comment -%} Theme settings for the cutoff countdown and delivery estimate, read by assets/theme.js. {%- endcomment -%}
+<script type="application/json" id="HWSchedule">
+  {
+    "roastDays": {{ settings.roast_days | json }},
+    "cutoffHour": {{ settings.cutoff_hour | json }},
+    "timezone": {{ settings.timezone | json }},
+    "shipOffset": {{ settings.ship_offset | json }},
+    "transitMin": {{ settings.transit_min | json }},
+    "transitMax": {{ settings.transit_max | json }},
+    "closed": {{ settings.closed_dates | json }},
+    "freeShipping": {{ settings.free_shipping_threshold | times: 100 | json }},
+    "giftMessage": {{ settings.cart_gift_message | json }},
+    "noteLabel": {{ settings.cart_note_label | json }}
+  }
+</script>

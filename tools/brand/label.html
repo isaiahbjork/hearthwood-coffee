@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Besley;src:url("Besley[wght].ttf");font-weight:400 900}
+@font-face{font-family:Besley;src:url("Besley-Italic[wght].ttf");font-weight:400 900;font-style:italic}
+@font-face{font-family:Plex;src:url(plexmono.woff2)}
+@font-face{font-family:Archivo;src:url("Archivo[wdth,wght].ttf");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Inter;src:url(inter.woff2);font-weight:400 600}
+html,body{margin:0;background:transparent}
+.label{--c:#5F7891;--deep:color-mix(in srgb,var(--c) 78%,#000);--ink:#F3ECDD;width:1100px;height:1515px;background:var(--c);color:var(--ink);position:relative;overflow:hidden;box-sizing:border-box;padding:66px 70px 0;font-family:Plex,monospace}
+.label::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");opacity:.22;mix-blend-mode:multiply;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.lock{display:flex;gap:22px;align-items:center}
+.lock svg{width:58px;height:70px;flex:none}
+.wm{font:800 46px/1 Besley;letter-spacing:.045em}
+.tag{font-size:15.5px;letter-spacing:.24em;margin-top:10px;opacity:.86}
+.no{text-align:right;font-family:Archivo;font-weight:700;font-stretch:125%;font-size:92px;line-height:.8;letter-spacing:-.01em}
+.no small{display:block;font:500 15.5px/1 Plex;letter-spacing:.24em;margin-bottom:16px;opacity:.86}
+.rule{height:3px;background:var(--ink);margin:44px 0 0}
+.rule.thin{height:1.5px;opacity:.7}
+.name{margin-top:52px}
+.kind{font-size:17px;letter-spacing:.24em;opacity:.86}
+.country{font:800 168px/.86 Besley;letter-spacing:-.025em;margin:22px 0 0 -6px}
+.region{font:italic 400 72px/1 Besley;letter-spacing:-.01em;margin-top:40px}
+.ridge{position:absolute;left:0;right:0;top:600px;height:420px}
+.lower{position:absolute;left:0;right:0;top:1000px;bottom:0;background:var(--deep)}
+.ridge svg{width:100%;height:100%;overflow:visible}
+.band{position:absolute;right:70px;font-size:13.5px;letter-spacing:.2em;background:var(--deep);padding:5px 9px 4px;transform:translateY(-50%)}
+.cap{position:absolute;left:70px;top:612px;font-size:13.5px;letter-spacing:.2em;opacity:.8}
+.notes{position:absolute;left:70px;right:70px;top:1030px;font:italic 500 44px/1.1 Besley}
+.grid{position:absolute;left:70px;right:70px;top:1128px;display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid color-mix(in srgb,var(--ink) 70%,transparent)}
+.grid div{padding:18px 0 16px;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 70%,transparent)}
+.grid div:nth-child(odd){padding-right:20px;border-right:1.5px solid color-mix(in srgb,var(--ink) 70%,transparent)}
+.grid div:nth-child(even){padding-left:24px}
+.grid b{display:block;font-weight:400;font-size:14.5px;letter-spacing:.22em;opacity:.8;margin-bottom:8px}
+.grid span{font-size:25px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.dots{display:inline-flex;gap:7px;vertical-align:2px;margin-right:12px}.dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--ink);box-sizing:border-box}.dots i.on{background:var(--ink)}
+.foot{position:absolute;left:70px;right:70px;bottom:46px;display:flex;justify-content:space-between;align-items:flex-end}
+.stampbox{display:flex;align-items:flex-end;gap:16px}
+.stampbox b{font-weight:400;font-size:14.5px;letter-spacing:.22em;opacity:.8;line-height:1.5}
+.stamp{border:3px solid var(--stamp,#241f1c);color:var(--stamp,#241f1c);padding:8px 14px 6px;font:500 28px/1 Plex;letter-spacing:.08em;transform:rotate(-4deg);opacity:.86;mix-blend-mode:var(--blend,multiply);filter:url(#rough)}
+.net{text-align:right;font-size:15.5px;letter-spacing:.22em;line-height:1.55;opacity:.9}
+.net strong{display:block;font:800 40px/1 Besley;letter-spacing:0;margin-bottom:6px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 0.85 1"/></feComponentTransfer></filter>
+<symbol id="mark" viewBox="0 0 100 120"><path d="M2 0h32v9h-6v102h6v9H2v-9h6V9H2zM66 0h32v9h-6v102h6v9H66v-9h6V9h-6z"/><path fill-rule="evenodd" d="M28 76a22 22 0 0 1 44 0V61a22 22 0 0 0-44 0z"/><path d="M50 82c7.5 7.5 11 14 11 19.5a11 11 0 0 1-22 0c0-5.5 3.5-12 11-19.5z"/></symbol></svg>
+<div class="label" id="L">
+ <div class="top">
+  <div class="lock"><svg fill="currentColor"><use href="#mark"/></svg><div><div class="wm">HEARTHWOOD</div><div class="tag">COFFEE ROASTERS · ASHEVILLE, N.C.</div></div></div>
+  <div class="no"><small id="lot">LOT W26-ET01</small><span id="no">ET 01</span></div>
+ </div>
+ <div class="rule"></div>
+ <div class="name"><div class="kind" id="kind">SINGLE ORIGIN · WASHED</div><div class="country" id="country">Ethiopia</div><div class="region" id="region">Guji Hambela</div></div>
+ <div class="lower"></div><div class="cap" id="cap"></div><div class="ridge"><svg id="ridge" viewBox="0 0 1100 420" preserveAspectRatio="none"></svg></div>
+ <div class="notes" id="notes">Blueberry, jasmine, lemon curd.</div>
+ <div class="grid">
+  <div><b>ORIGIN</b><span id="origin">Guji, Ethiopia</span></div>
+  <div><b>ALTITUDE</b><span id="alt">2,000–2,250 M</span></div>
+  <div><b>VARIETY</b><span id="variety">Kurume, Wolisho</span></div>
+  <div><b>ROAST</b><span><span class="dots" id="dots"></span><span id="roast">Light</span></span></div>
+ </div>
+ <div class="foot">
+  <div class="stampbox"><b>ROASTED<br>ON</b><div class="stamp" id="stamp">TUE 08 DEC</div></div>
+  <div class="net"><strong id="net">12 OZ</strong><span id="netg">340 G · WHOLE BEAN</span></div>
+ </div>
+</div>
+<script src="terrain.js"></script><script>
+const D={
+ ethiopia:{grow:[2000,2250],code:"ET 01",c:"#5F7891",no:"01",kind:"Single origin · Washed",country:"Ethiopia",region:"Guji Hambela",notes:"Blueberry, jasmine, lemon curd.",origin:"Guji, Ethiopia",alt:"2,000–2,250 m",variety:"Kurume, Wolisho",roast:"Light",lvl:1,seed:11},
+ colombia:{grow:[1750,1750],code:"CO 03",c:"#A4503F",no:"02",kind:"Single origin · Washed",country:"Colombia",region:"Huila · El Mirador",notes:"Red apple, panela, cocoa nib.",origin:"La Plata, Huila",alt:"1,750 m",variety:"Caturra, Castillo",roast:"Med-light",lvl:2,seed:23},
+ kenya:{grow:[1700,1900],code:"KE 02",c:"#6F4A5C",no:"03",kind:"Single origin · Washed",country:"Kenya",region:"Nyeri · Gatomboya AA",notes:"Blackcurrant, pink grapefruit, demerara.",origin:"Nyeri County",alt:"1,700–1,900 m",variety:"SL28, SL34, Ruiru 11",roast:"Light",lvl:1,seed:37},
+ guatemala:{grow:[1600,1800],code:"GT 04",c:"#66734F",no:"04",kind:"Single origin · Washed",country:"Guatemala",region:"Huehuetenango",notes:"Milk chocolate, almond, orange peel.",origin:"La Libertad, Huehue.",alt:"1,600–1,800 m",variety:"Bourbon, Caturra",roast:"Medium",lvl:3,seed:41},
+ hearthside:{grow:null,code:"HW 05",c:"#3A3937",no:"05",kind:"House blend · Washed + natural",country:"Hearthside",region:"The morning pot",notes:"Dark chocolate, brown sugar, cherry.",origin:"COL · GUA · ETH",alt:"1,600–2,100 m",variety:"Seasonal",roast:"Med-dark",lvl:4,seed:53,stamp:"#D9C9AE"},
+ filters:{grow:null,code:"FL 02",c:"#3F5A49",no:"",kind:"Brew gear · Paper",country:"Filters",region:"Size 02 cone, unbleached",notes:"Rinse once with hot water first.",origin:"",alt:"",variety:"",roast:"",lvl:0,seed:5,net:"100 CT",netg:"COMPOSTABLE · NO BLEACH",g:[["COUNT","100 filters"],["FITS","Size 02 cones"],["PAPER","Unbleached"],["MADE IN","USA"]],nostamp:1,terrain:"asheville"},
+ roasters:{grow:null,code:"RC",c:"#A8843A",no:"RC",kind:"Roaster's choice · 2 oz",country:"Roaster's",region:"Choice, this week",notes:"Whatever we can't stop drinking.",origin:"Changes weekly",alt:"—",variety:"—",roast:"Varies",lvl:0,seed:67,net:"2 OZ",netg:"57 G · WHOLE BEAN"},
+};
+const k=(new URLSearchParams(location.search)).get("c")||"ethiopia", d=D[k];
+const L=document.getElementById("L"); L.style.setProperty("--c",d.c); if(d.stamp){L.style.setProperty("--stamp",d.stamp);L.style.setProperty("--blend","normal")}
+document.getElementById("no").textContent=d.code; document.getElementById("lot").textContent=d.code=="RC"?"THIS WEEK":"LOT W26-"+d.code.replace(" ",""); for(const id of ["kind","country","region","notes","origin","alt","variety","roast"]) document.getElementById(id).textContent=d[id];
+document.getElementById("kind").textContent=d.kind.toUpperCase();
+if(d.net){document.getElementById("net").textContent=d.net;document.getElementById("netg").textContent=d.netg}
+if((new URLSearchParams(location.search)).get("size")=="2lb"){document.getElementById("net").textContent="2 LB";document.getElementById("netg").textContent="907 G · WHOLE BEAN"}
+if(d.country.length>8) document.getElementById("country").style.fontSize=(168*8.6/d.country.length)+"px";
+if(d.g){const cells=document.querySelectorAll(".grid div");d.g.forEach((p,i)=>{cells[i].innerHTML=`<b>${p[0]}</b><span>${p[1]}</span>`})}
+if(d.nostamp){document.querySelector(".stampbox").style.visibility="hidden"}
+if(!d.g) document.getElementById("dots").innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=d.lvl?'on':''}"></i>`).join("");
+// seeded ridgelines: each coffee gets its own skyline
+let s=d.seed; const r=()=>((s=(s*16807)%2147483647)/2147483647);
+const ph=[...Array(12)].map(r);
+let paths="";
+const T=window.TERRAIN[d.terrain||k]; const rows=T.rows.slice(-5); const all=rows.flatMap(r=>r.elev);
+let lo=Math.min(...all), hi=Math.max(...all);
+const fills=["color-mix(in srgb,var(--ink) 62%,var(--c))","color-mix(in srgb,var(--ink) 40%,var(--c))","color-mix(in srgb,var(--ink) 20%,var(--c))","color-mix(in srgb,var(--c) 90%,#000)","var(--deep)"];
+const H0=300, step=26, Y0=20;
+const yOf=(e,j)=>Y0+j*step+(1-(e-lo)/(hi-lo))*H0*0.78;
+rows.forEach((r,j)=>{
+  const g=[1,4,7,4,1], sm=r.elev.map((e,i,a)=>{let s=0,w=0;for(let o=-2;o<=2;o++){const q=a[Math.min(a.length-1,Math.max(0,i+o))];s+=q*g[o+2];w+=g[o+2]}return s/w});
+  const pts=sm.map((e,i)=>`${(i/(sm.length-1)*1120-10).toFixed(1)},${yOf(e,j).toFixed(1)}`);
+  paths+=`<path d="M-10,430 L${pts.join(" L")} L1110,430 Z" fill="${fills[j]}"/>`;
+});
+if(d.grow){ // growing altitude band, measured on the front ridge's scale
+  const ytop=yOf(d.grow[1],rows.length-1), ybot=yOf(d.grow[0],rows.length-1);
+  paths+=`<line x1="0" x2="1100" y1="${ytop}" y2="${ytop}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 8" opacity=".9"/>`;
+  if(ybot-ytop>4) paths+=`<line x1="0" x2="1100" y1="${ybot}" y2="${ybot}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 8" opacity=".9"/>`;
+  const lab=document.createElement("div"); lab.className="band"; lab.style.top=(600+ytop)+"px";
+  lab.textContent=(d.grow[0]==d.grow[1]?d.grow[0].toLocaleString("en-US")+" M":d.grow[0].toLocaleString("en-US")+"–"+d.grow[1].toLocaleString("en-US")+" M")+" · WHERE IT GROWS"; L.appendChild(lab);
+}
+const latS=Math.abs(T.lat).toFixed(2)+"°"+(T.lat>=0?"N":"S"), lonS=Math.abs(T.lon).toFixed(2)+"°"+(T.lon>=0?"E":"W");
+document.getElementById("cap").textContent="SKYLINE · "+latS+" "+lonS;
+document.getElementById("ridge").innerHTML=paths;
+</script></body></html>

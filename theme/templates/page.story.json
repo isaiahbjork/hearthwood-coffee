@@ -1,0 +1,147 @@
+{
+  "sections": {
+    "hero": {
+      "type": "story-hero",
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "It started with a broken roaster.",
+        "text": "<p>In 2016 Nell Avery bought a 1968 drum roaster from a closing bakery in Hendersonville for $400 and a promise to haul it away. It took Marcus Bell two winters to make it run. Hearthwood has roasted on it ever since.</p>",
+        "image": "shopify://shop_images/hearthwood-roaster-drum.jpg"
+      }
+    },
+    "timeline": {
+      "type": "story-timeline",
+      "blocks": {
+        "t1": {
+          "type": "moment",
+          "settings": {
+            "year": "2016",
+            "title": "The garage",
+            "text": "First roasts in a West Asheville garage, sold at the Saturday tailgate market.",
+            "image": "shopify://shop_images/hearthwood-hands.jpg"
+          }
+        },
+        "t2": {
+          "type": "moment",
+          "settings": {
+            "year": "2018",
+            "title": "First direct lot",
+            "text": "Our first coffee bought straight from a farm: the Ortiz family's El Mirador, still on the menu.",
+            "image": "shopify://shop_images/hearthwood-huila-hillside.jpg"
+          }
+        },
+        "t3": {
+          "type": "moment",
+          "settings": {
+            "year": "2021",
+            "title": "River Arts District",
+            "text": "A real roastery with a tasting bar, open Thursday to Sunday.",
+            "image": "shopify://shop_images/hearthwood-cupping.jpg"
+          }
+        },
+        "t4": {
+          "type": "moment",
+          "settings": {
+            "year": "2024",
+            "title": "Subscriptions",
+            "text": "Now our biggest thing: about half our coffee goes out on a schedule.",
+            "image": "shopify://shop_images/hearthwood-subscription.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "How we got here",
+        "alt_background": false
+      }
+    },
+    "sourcing": {
+      "type": "image-with-text",
+      "blocks": {
+        "b1": {
+          "type": "point",
+          "settings": {
+            "title": "We pay well above the market",
+            "text": "A fixed price agreed before harvest, well above the day’s market and never under $5.50 a pound."
+          }
+        },
+        "b2": {
+          "type": "point",
+          "settings": {
+            "title": "We buy again",
+            "text": "Four of our five coffees come from partners we have bought from for three years or more."
+          }
+        },
+        "b3": {
+          "type": "point",
+          "settings": {
+            "title": "We publish what we paid",
+            "text": "Price per pound for every lot, on our sourcing page each spring."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hearthwood-farm.jpg",
+        "reverse": true,
+        "style": "alt",
+        "eyebrow": "Sourcing",
+        "heading": "Fewer coffees, longer friendships.",
+        "text": "<p>We would rather know five farms well than buy from fifty once.</p>",
+        "button_label": "Shop the coffees",
+        "button_link": "shopify://collections/all-coffee",
+        "wide": true,
+        "media": "origin_map",
+        "photo": "shopify://shop_images/hearthwood-guji-beds.jpg",
+        "photo_caption": "Raised beds in the Guji highlands: washed coffee dries here for about two weeks."
+      }
+    },
+    "quote": {
+      "type": "quote-band",
+      "settings": {
+        "quote": "We would rather sell you less coffee that is better than more coffee that is fine.",
+        "author": "Nell Avery & Marcus Bell, founders",
+        "image": "shopify://shop_images/hearthwood-stamping.jpg",
+        "position": "object-position: 60% 50%"
+      }
+    },
+    "roastery": {
+      "type": "photo-row",
+      "blocks": {
+        "p1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/hearthwood-tasting-bar.jpg",
+            "caption": "The tasting bar in the River Arts District, open Thursday to Sunday. This season's five coffees on the shelf."
+          }
+        }
+      },
+      "block_order": [
+        "p1"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "style": "default",
+        "tight": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "timeline",
+    "roastery",
+    "sourcing",
+    "quote"
+  ]
+}

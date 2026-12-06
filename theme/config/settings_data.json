@@ -1,0 +1,28 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_background": "#F1EEE8",
+      "color_background_alt": "#E6E1D6",
+      "color_text": "#1B1A17",
+      "color_accent": "#AD4524",
+      "color_sage": "#56653F",
+      "page_width": 1440,
+      "button_radius": 2,
+      "logo_width": 180,
+      "free_shipping_threshold": 45,
+      "cart_note_label": "Gift note or grind request",
+      "subscription_badge": "Subscribe & save 10%",
+      "cart_gift_message": true,
+      "roast_days": "Tuesday",
+      "cutoff_hour": 14,
+      "timezone": "America/New_York",
+      "ship_offset": 1,
+      "transit_min": 2,
+      "transit_max": 5,
+      "closed_dates": "2026-12-29, 2027-01-05",
+      "low_stock_threshold": 10,
+      "show_payment_icons": true
+    }
+  }
+}

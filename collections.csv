@@ -1,0 +1,6 @@
+Handle,Title,Description,Type,Conditions (create as Automated collection)
+all-coffee,All Coffee,Every coffee we are roasting this season.,Automated,Product type is equal to Single Origin OR Product type is equal to Blend
+single-origins,Single Origins,"One farm or one cooperative, one season. Roasted to show where it is from.",Automated,Product type is equal to Single Origin
+house-blend,Blends,Built for the morning pot and the espresso machine.,Automated,Product type is equal to Blend
+brew-gear,Brew Gear,The few tools we actually use at the roastery.,Automated,Product type is equal to Brew Gear
+subscribable,Subscribe & Save,"Every coffee you can get on a schedule, 10% off.",Automated,Product tag is equal to Subscribable

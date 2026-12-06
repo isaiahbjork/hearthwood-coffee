@@ -1,0 +1,12 @@
+<div class="page-width section">
+  <h1>Hello, {{ customer.first_name | default: 'friend' }}</h1>
+  <p><a class="link" href="{{ routes.account_logout_url }}">Sign out</a> · <a class="link" href="{{ routes.account_addresses_url }}">Addresses ({{ customer.addresses_count }})</a></p>
+  <h2 class="h3" style="margin-top:3rem">Orders</h2>
+  {%- paginate customer.orders by 20 -%}
+    {%- for order in customer.orders -%}
+      <div class="cart-item" style="grid-template-columns:1fr 1fr auto"><a class="link" href="{{ order.customer_url }}">{{ order.name }}</a><span>{{ order.created_at | date: '%B %-d, %Y' }} · {{ order.fulfillment_status_label }}</span><span class="price">{{ order.total_price | money }}</span></div>
+    {%- else -%}
+      <p class="muted">No orders yet.</p>
+    {%- endfor -%}
+  {%- endpaginate -%}
+</div>

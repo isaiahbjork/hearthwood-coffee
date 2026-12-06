@@ -1,0 +1,9 @@
+{%- comment -%} Self-hosted Latin subsets (SIL OFL): Besley (display and the wordmark), Archivo (UI and text, width 100-125), IBM Plex Mono (data only). {%- endcomment -%}
+{{ 'besley.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'archivo.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{% style %}
+  @font-face { font-family: "Besley"; src: url({{ 'besley.woff2' | asset_url }}) format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Besley"; src: url({{ 'besley-italic.woff2' | asset_url }}) format("woff2"); font-weight: 400 600; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url({{ 'archivo.woff2' | asset_url }}) format("woff2"); font-weight: 400 700; font-stretch: 100% 125%; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Plex Mono"; src: url({{ 'plexmono.woff2' | asset_url }}) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+{% endstyle %}

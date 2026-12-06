@@ -1,0 +1,78 @@
+{%- comment -%}
+  The label, read mark by mark. One label at screen size with numbered pins, the key beside it, and the roast codes
+  as a switch: every coffee uses the same system, so the pins stay where they are while the label changes.
+  The switch is wired in assets/theme.js ("label anatomy"); without JavaScript the first label shows.
+{%- endcomment -%}
+{%- liquid
+  assign labels = section.blocks | where: 'type', 'label'
+  assign marks = section.blocks | where: 'type', 'mark'
+  assign first = labels | first
+-%}
+<section class="section anatomy{% if section.settings.alt_background %} section--alt{% endif %}" id="the-label">
+  <div class="page-width anatomy__grid">
+    <div class="anatomy__copy" data-reveal>
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="lede">{{ section.settings.text }}</div>
+    </div>
+
+    <div class="anatomy__stage" data-anatomy data-draw style="--c: {{ first.settings.colour }}">
+      {%- if labels.size > 1 -%}
+        <div class="anatomy__tabs" role="group" aria-label="{{ section.settings.switch_label | escape }}">
+          {%- for block in labels -%}
+            <button type="button" class="code anatomy__tab" style="--c: {{ block.settings.colour }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ block.settings.code }}, {{ block.settings.caption | escape }}" data-anatomy-tab data-caption="{{ block.settings.caption | escape }}" {{ block.shopify_attributes }}>{{ block.settings.code }}</button>
+          {%- endfor -%}
+          <span class="visually-hidden" data-anatomy-name aria-live="polite">{{ first.settings.caption }}</span>
+        </div>
+      {%- endif -%}
+      <figure class="anatomy__label">
+        {%- for block in labels -%}
+          {%- if block.settings.image != blank -%}
+            {%- assign img_class = 'anatomy__img' -%}
+            {%- if forloop.first -%}{%- assign img_class = 'anatomy__img is-on' -%}{%- endif -%}
+            {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 28rem, 78vw', widths: '320, 480, 640, 800', alt: block.settings.image.alt, class: img_class, data-anatomy-img: '' }}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for block in marks -%}
+          <span class="anatomy__pin" style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%; --i: {{ forloop.index0 }}" aria-hidden="true">{{ forloop.index }}</span>
+        {%- endfor -%}
+      </figure>
+    </div>
+
+    <ol class="anatomy__key">
+      {%- for block in marks -%}
+        <li {{ block.shopify_attributes }} data-reveal style="--i: {{ forloop.index0 }}">
+          <span class="anatomy__n" aria-hidden="true">{{ forloop.index }}</span>
+          <div><strong>{{ block.settings.title }}</strong><p>{{ block.settings.text }}</p></div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Label, mark by mark",
+  "class": "section-label-anatomy",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Every mark on the bag means something." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Five coffees, one label. Pick a code to see its bag.</p>" },
+    { "type": "text", "id": "switch_label", "label": "Name of the label switch", "default": "Choose a label", "info": "Read by screen readers." },
+    { "type": "checkbox", "id": "alt_background", "label": "Alternate background", "default": false }
+  ],
+  "blocks": [
+    { "type": "label", "name": "Label", "limit": 6, "settings": [
+      { "type": "image_picker", "id": "image", "label": "Label artwork", "info": "All labels share one layout, so the pins fit every one." },
+      { "type": "text", "id": "code", "label": "Roast code", "default": "ET 01" },
+      { "type": "color", "id": "colour", "label": "Colour", "default": "#5F7891" },
+      { "type": "text", "id": "caption", "label": "Coffee name", "default": "Ethiopia Guji Hambela" }
+    ] },
+    { "type": "mark", "name": "Mark on the label", "limit": 6, "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "The code" },
+      { "type": "text", "id": "text", "label": "Text", "default": "Two letters for the country, two digits for its place on the roast scale." },
+      { "type": "range", "id": "x", "label": "Pin position across", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 100 },
+      { "type": "range", "id": "y", "label": "Pin position down", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 9 }
+    ] }
+  ],
+  "presets": [ { "name": "Label, mark by mark" } ]
+}
+{% endschema %}

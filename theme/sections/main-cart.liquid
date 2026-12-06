@@ -1,0 +1,53 @@
+{%- comment -%}
+  Cart page. With JavaScript, assets/theme.js renders the same cart UI as the drawer into [data-cart-root]
+  (rewards bar, add-ons, downsell, subscription switch, delivery estimate, gift message). The markup inside it
+  is the no-JavaScript fallback and the first paint.
+{%- endcomment -%}
+<div class="page-width cart-page">
+  <h1 class="cart-page__title">Your bag</h1>
+  <form action="{{ routes.cart_url }}" method="post" class="cart-page__form" data-cart-root data-mode="page" tabindex="-1">
+    {%- if cart.item_count > 0 -%}
+      <div class="cart">
+        <div class="cart__lines">
+          {%- for item in cart.items -%}
+            <div class="cart-item">
+              <a href="{{ item.url }}">{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', sizes: '112px', widths: '160, 320, 480', alt: item.product.title }}</a>
+              <div>
+                <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+                <div class="cart-item__meta">
+                  {%- unless item.product.has_only_default_variant -%}{{ item.variant.title }}{%- endunless -%}
+                  {%- if item.selling_plan_allocation -%}<br>{{ item.selling_plan_allocation.selling_plan.name }}{%- endif -%}
+                </div>
+                <label class="visually-hidden" for="Qty-{{ forloop.index }}">Quantity</label>
+                <input class="qty-input" id="Qty-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+              </div>
+              <div class="price">{{ item.final_line_price | money }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <aside class="cart-summary">
+          <div class="cart-summary__row"><span>Subtotal</span><span class="cart-summary__total">{{ cart.total_price | money }}</span></div>
+          <label for="CartNote" class="cart-label">{{ settings.cart_note_label }}</label>
+          <textarea id="CartNote" name="note">{{ cart.note }}</textarea>
+          <button type="submit" name="update" class="button button--outline button--full">Update</button>
+          <button type="submit" name="checkout" class="button button--accent button--full cart-summary__checkout">Check out</button>
+        </aside>
+      </div>
+    {%- else -%}
+      <div class="empty">
+        <p class="muted">Your bag is empty. Freshly roasted coffee is two clicks away.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button">Shop coffee</a>
+      </div>
+    {%- endif -%}
+  </form>
+  {%- if additional_checkout_buttons and cart.item_count > 0 -%}
+    <div class="cart-page__express">
+      <p class="cart-label">Express checkout</p>
+      {{ content_for_additional_checkout_buttons }}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Cart", "class": "section-main-cart", "settings": [] }
+{% endschema %}

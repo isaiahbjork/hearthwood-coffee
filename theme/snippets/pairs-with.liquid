@@ -1,0 +1,19 @@
+{%- comment -%}
+  "Pairs with" block. Order of sources: the product's custom.pairs_with metafield (list of products),
+  then the block's product list, then Shopify's complementary recommendations, fetched from
+  sections/pairs-recommendations.liquid through the Section Rendering API. Accepts: block, product
+{%- endcomment -%}
+{%- assign pairs = product.metafields.custom.pairs_with.value -%}
+{%- if pairs == blank -%}{%- assign pairs = block.settings.products -%}{%- endif -%}
+<div class="pairs" {{ block.shopify_attributes }}>
+  <h2 class="pairs__heading">{{ block.settings.heading }}</h2>
+  {%- if pairs != blank -%}
+    <ul class="pairs__list" role="list">
+      {%- for p in pairs -%}
+        {%- if p.id != product.id and p.available -%}{% render 'pair-item', product: p, for_product: product %}{%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- else -%}
+    <div data-recs-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=3&intent=complementary&section_id=pairs-recommendations"></div>
+  {%- endif -%}
+</div>

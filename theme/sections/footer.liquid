@@ -1,0 +1,67 @@
+<footer class="footer">
+  <div class="page-width">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">{% render 'logo-mark', class: 'footer__mark' %}<span class="visually-hidden">{{ shop.name }}</span></div>
+        <p class="muted">{{ section.settings.blurb }}</p>
+        <div class="plate" aria-label="Hearthwood Coffee Roasters, drum number 1968, 12 kilogram batches, Asheville, North Carolina">
+          <i></i><i></i><i></i><i></i>
+          <b>Drum No. 1968</b>
+          <span>12 kg batches · Asheville, N.C.</span>
+        </div>
+      </div>
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <p class="footer__h">{{ block.settings.heading }}</p>
+          <ul>
+            {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+      <div>
+        <p class="footer__h">Visit</p>
+        <ul>
+          <li>{{ section.settings.address }}</li>
+          <li>{{ section.settings.hours }}</li>
+          {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}">Instagram</a></li>{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok }}">TikTok</a></li>{%- endif -%}
+        </ul>
+      </div>
+    </div>
+    <div class="footer__wordmark">{% render 'logo-wordmark' %}</div>
+    <div data-reveal-img class="ridges-wrap">
+      {% render 'ridges', class: '' %}
+      <span class="ridges__pin" style="--x: 62.5%"><span class="mono">The roastery · 2,134 ft</span></span>
+    </div>
+    <p class="ridges__cap mono">The Blue Ridge around Asheville: eight real elevation lines, 35.53° to 35.67° N</p>
+    <div class="footer__bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+      <span>{{ section.settings.small_print }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "enabled_on": { "groups": ["footer"] },
+  "max_blocks": 3,
+  "settings": [
+    { "type": "textarea", "id": "blurb", "label": "Short description", "default": "Small-batch coffee roasted every Tuesday in Asheville, North Carolina. Sourced from people we know by name." },
+    { "type": "text", "id": "address", "label": "Address", "default": "41 Riverside Dr, Asheville, NC" },
+    { "type": "text", "id": "hours", "label": "Hours", "default": "Tasting bar Thu–Sun, 8am–2pm" },
+    { "type": "text", "id": "small_print", "label": "Small print", "default": "Roasted in the River Arts District" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    }
+  ]
+}
+{% endschema %}

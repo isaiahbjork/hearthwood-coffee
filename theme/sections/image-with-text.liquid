@@ -1,0 +1,61 @@
+<section class="section{% if section.settings.style == 'dark' %} section--dark{% elsif section.settings.style == 'alt' %} section--alt{% endif %}">
+  <div class="page-width iwt{% if section.settings.reverse %} iwt--reverse{% endif %}{% if section.settings.wide %} iwt--wide{% endif %}">
+    {%- if section.settings.media == 'roast_profiles' -%}
+    <div class="iwt__media iwt__media--graphic">{% render 'roast-profiles' %}</div>
+    {%- elsif section.settings.media == 'origin_map' -%}
+    <div class="iwt__media iwt__media--graphic">{% render 'origin-map' %}</div>
+    {%- else -%}
+    <div class="iwt__media" data-reveal-img>
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '480, 800, 1200, 1600', alt: section.settings.image.alt }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+    <div data-reveal>
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="lede">{{ section.settings.text }}</div>
+      {%- if section.blocks.size > 0 -%}
+        <ol class="iwt__list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}><span>{{ forloop.index | prepend: '0' }}</span><div><strong>{{ block.settings.title }}</strong><p>{{ block.settings.text }}</p></div></li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+      {%- if section.settings.photo != blank -%}
+        <figure class="iwt__fig"><div class="iwt__photo" data-reveal-img>{{ section.settings.photo | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 40vw, 100vw', widths: '480, 800, 1200', alt: section.settings.photo.alt }}</div>
+          {%- if section.settings.photo_caption != blank -%}<figcaption class="iwt__photocap">{{ section.settings.photo_caption }}</figcaption>{%- endif -%}</figure>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link }}" class="text-link">{{ section.settings.button_label }} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "class": "section-image-with-text",
+  "settings": [
+    { "type": "select", "id": "media", "label": "Media", "options": [ { "value": "image", "label": "Image" }, { "value": "roast_profiles", "label": "Roast profiles chart" }, { "value": "origin_map", "label": "Origins map" } ], "default": "image" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "reverse", "label": "Image on the right", "default": false },
+    { "type": "checkbox", "id": "wide", "label": "Landscape image", "default": false },
+    { "type": "select", "id": "style", "label": "Colour", "options": [ { "value": "default", "label": "Paper" }, { "value": "alt", "label": "Stone" }, { "value": "dark", "label": "Ink" } ], "default": "default" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How we roast" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Twelve kilos at a time." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We roast on a 1968 Probat we rebuilt ourselves. Small batches mean every coffee gets its own profile.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Read our story" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "photo", "label": "Photo under the text (optional)", "info": "For use with the map or the chart." },
+    { "type": "text", "id": "photo_caption", "label": "Photo caption" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point", "limit": 4, "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Bought by name" }, { "type": "text", "id": "text", "label": "Text", "default": "We know every producer we buy from." } ] }
+  ],
+  "presets": [ { "name": "Image with text" } ]
+}
+{% endschema %}

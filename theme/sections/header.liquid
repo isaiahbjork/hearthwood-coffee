@@ -1,0 +1,57 @@
+<header class="header">
+  <div class="page-width header__inner">
+    <button class="header__menu-toggle" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 8h18" stroke="currentColor" stroke-width="1.4"/><path class="l2" d="M3 16h18" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+    <nav class="header__nav" aria-label="Main">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+      <a href="{{ routes.search_url }}" class="show-mobile" data-search-open>Search</a>
+      {%- if shop.customer_accounts_enabled -%}<span class="header__nav-small show-mobile"><a href="{{ routes.account_url }}">Account</a><a href="{{ routes.account_url }}">Manage subscription</a></span>{%- endif -%}
+      <span class="header__nav-foot show-mobile mono">Roasted Tuesday · Asheville, NC</span>
+    </nav>
+    <a href="{{ routes.root_url }}" class="header__logo">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 600 | image_tag: width: settings.logo_width, alt: shop.name }}
+      {%- else -%}
+        {%- render 'logo', class: 'header__lockup', title: shop.name -%}
+      {%- endif -%}
+    </a>
+    <div class="header__icons">
+      <a href="{{ routes.search_url }}" class="hide-mobile" data-search-open>Search</a>
+      {%- if shop.customer_accounts_enabled -%}
+        {%- comment -%} Phones: Account lives in the menu, so the wordmark keeps its room. {%- endcomment -%}
+        <a href="{{ routes.account_url }}" class="hide-mobile">Account</a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}">Bag<span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
+
+<dialog class="search" data-search aria-labelledby="SearchLabel" data-lenis-prevent>
+  <div class="search__panel">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search__form" data-search-form>
+      <label for="SearchInput" id="SearchLabel" class="eyebrow">Search the roastery</label>
+      <div class="search__row">
+        <input id="SearchInput" type="search" name="q" placeholder="Coffee, a note, a brewer…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="SearchResults" aria-describedby="SearchStatus">
+        <input type="hidden" name="type" value="product">
+        <button type="button" class="search__close" data-search-close aria-label="Close search">Close</button>
+      </div>
+    </form>
+    <p class="search__hint mono" data-search-hint>Try <button type="button" data-search-try>blueberry</button> <button type="button" data-search-try>chocolate</button> <button type="button" data-search-try>Kenya</button> <button type="button" data-search-try>grinder</button></p>
+    <p id="SearchStatus" class="visually-hidden" aria-live="polite" data-search-status></p>
+    <ul id="SearchResults" class="search__results" role="list" data-search-results></ul>
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

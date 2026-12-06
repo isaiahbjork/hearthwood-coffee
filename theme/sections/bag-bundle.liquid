@@ -1,0 +1,105 @@
+{%- comment -%}
+  Two-bag bundle on coffee product pages. Adds both 12 oz bags in one AJAX call (/cart/add.js).
+  The saving itself is a Shopify automatic discount (see SHOPIFY_SETUP.md): "Amount off products,
+  {{ section.settings.discount_percent }}% when buying 2 or more" from the same collection. The section only displays it.
+{%- endcomment -%}
+{%- assign pool = section.settings.collection -%}
+{%- assign in_pool = false -%}
+{%- for p in pool.products -%}{%- if p.id == product.id -%}{%- assign in_pool = true -%}{%- endif -%}{%- endfor -%}
+{%- if product != blank and in_pool -%}
+  {%- assign size = section.settings.size_value -%}
+  <section class="section section--tight bundle-section">
+    <div class="page-width">
+      <form class="bundle" data-bundle data-percent="{{ section.settings.discount_percent }}" action="{{ routes.cart_add_url }}" method="post">
+        <script type="application/json" data-bundle-coffees>
+          [
+            {%- for p in pool.products -%}
+              {
+                "id": {{ p.id }}, "title": {{ p.title | json }}, "url": {{ p.url | json }},
+                {%- assign pc = '' -%}
+                {%- for tag in p.tags -%}{%- if tag contains 'Colour: ' -%}{%- assign pc = tag | remove: 'Colour: ' -%}{%- endif -%}{%- endfor -%}
+                "image": {{ p.featured_media | image_url: width: 400 | json }}, "colour": {{ pc | json }},
+                "variants": {
+                  {%- assign first_v = true -%}
+                  {%- for v in p.variants -%}
+                    {%- if v.option1 == size and v.available -%}
+                      {%- unless first_v %},{% endunless -%}{{ v.option2 | default: 'Default' | json }}: { "id": {{ v.id }}, "price": {{ v.price }} }{%- assign first_v = false -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                }
+              }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ]
+        </script>
+        <div class="bundle__copy">
+          <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+          <h2 class="h3">{{ section.settings.heading }}</h2>
+          <p class="muted">{{ section.settings.text }}</p>
+        </div>
+        <div class="bundle__pair">
+          {%- liquid
+            assign c1 = ''
+            for tag in product.tags
+              if tag contains 'Colour: '
+                assign c1 = tag | remove: 'Colour: '
+              endif
+            endfor
+          -%}
+          <figure class="bundle__bag">
+            <span class="bundle__tile"{% if c1 != blank %} style="--c: {{ c1 }}"{% endif %}>{{ product.featured_media | image_url: width: 400 | image_tag: loading: 'lazy', sizes: '150px', widths: '320, 480', alt: '' }}</span>
+            <figcaption>{{ product.title }}<br><span class="muted">{{ size }}</span></figcaption>
+          </figure>
+          <span class="bundle__plus" aria-hidden="true">+</span>
+          <figure class="bundle__bag">
+            {%- assign other = blank -%}
+            {%- for p in pool.products -%}{%- if p.id != product.id and other == blank -%}{%- assign other = p -%}{%- endif -%}{%- endfor -%}
+            {%- liquid
+              assign c2 = ''
+              for tag in other.tags
+                if tag contains 'Colour: '
+                  assign c2 = tag | remove: 'Colour: '
+                endif
+              endfor
+            -%}
+            <span class="bundle__tile" data-bundle-image{% if c2 != blank %} style="--c: {{ c2 }}"{% endif %}>{{ other.featured_media | image_url: width: 400 | image_tag: loading: 'lazy', sizes: '150px', widths: '320, 480', alt: '' }}</span>
+            <figcaption>
+              <label for="BundleSecond-{{ section.id }}" class="visually-hidden">Second coffee</label>
+              <select id="BundleSecond-{{ section.id }}" data-bundle-second>
+                {%- for p in pool.products -%}
+                  {%- if p.id != product.id -%}<option value="{{ p.id }}"{% if p.id == other.id %} selected{% endif %}>{{ p.title | split: ' ' | first }}{% for t in p.tags %}{% if t contains 'Code: ' %} · {{ t | remove: 'Code: ' }}{% endif %}{% endfor %}</option>{%- endif -%}
+                {%- endfor -%}
+              </select>
+              <span class="muted">{{ size }}</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="bundle__buy">
+          <label for="BundleGrind-{{ section.id }}" class="bundle__label">Grind for both</label>
+          <select id="BundleGrind-{{ section.id }}" data-bundle-grind>
+            {%- for value in product.options_with_values[1].values -%}<option>{{ value }}</option>{%- endfor -%}
+          </select>
+          <p class="bundle__total" aria-live="polite"><span data-bundle-total></span> <s class="muted" data-bundle-compare></s> <span class="kit__save" data-bundle-save></span></p>
+          <input type="hidden" name="product_id" value="{{ product.id }}" data-bundle-first>
+          <button type="submit" class="button button--full">{{ section.settings.button_label }}</button>
+        </div>
+      </form>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Two-bag bundle",
+  "class": "section-bag-bundle",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Coffees that qualify", "info": "Shown only on products in this collection." },
+    { "type": "text", "id": "size_value", "label": "Bag size option value", "default": "12 oz" },
+    { "type": "range", "id": "discount_percent", "label": "Saving shown", "min": 0, "max": 30, "step": 1, "unit": "%", "default": 10, "info": "Match your automatic discount in Discounts." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Make it a pair" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Two bags, 10% off both." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Pick a second coffee to drink side by side. The saving comes off at checkout." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add both bags" }
+  ],
+  "presets": [ { "name": "Two-bag bundle" } ]
+}
+{% endschema %}

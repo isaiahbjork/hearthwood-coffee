@@ -1,0 +1,123 @@
+{%- assign kit = section.settings.product -%}
+{%- comment -%}
+  The kit with the coffee of your choice. Each "Coffee photo" block pairs one coffee with its pour-over photo; choosing that
+  coffee crossfades the big photo to it and the inset to the kit variant's own photo (variant.featured_media), and colours the
+  choice in the coffee's label colour. With no blocks, the section image (or the kit's photo) stays put.
+{%- endcomment -%}
+{%- liquid
+  assign first_variant = kit.selected_or_first_available_variant
+  assign main_image = section.settings.image
+  assign first_colour = ''
+  for b in section.blocks
+    if b.type == 'coffee' and b.settings.product != blank and b.settings.product.title == first_variant.title
+      if b.settings.image != blank
+        assign main_image = b.settings.image
+      endif
+      for tag in b.settings.product.tags
+        if tag contains 'Colour: '
+          assign first_colour = tag | remove: 'Colour: '
+        endif
+      endfor
+    endif
+  endfor
+  if main_image == blank
+    assign main_image = kit.featured_media
+  endif
+  assign box = first_variant.featured_media | default: kit.featured_media
+-%}
+<section class="section section--alt">
+  <div class="page-width kit"{% if first_colour != blank %} style="--c: {{ first_colour }}"{% endif %} data-kit>
+    <div class="kit__media">
+      <div class="kit__frame" data-reveal-img data-kit-photo>
+        {%- if main_image != blank -%}
+          {{ main_image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '480, 800, 1200, 1600', alt: main_image.alt }}
+        {%- else -%}
+          {{ 'product-3' | placeholder_svg_tag }}
+        {%- endif -%}
+      </div>
+      {%- if main_image != blank and box != blank and section.settings.image != blank -%}
+        <div class="kit__inset" data-kit-box>{{ box | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 15vw, 34vw', widths: '480, 800', alt: box.alt }}</div>
+      {%- endif -%}
+    </div>
+    <div data-reveal>
+      <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="lede">{{ section.settings.text }}</div>
+      <ul class="kit__includes">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'item' -%}
+            <li {{ block.shopify_attributes }}{% if block.settings.item contains 'your choice' %} data-kit-bag="{{ block.settings.item | escape }}"{% endif %}>{{ block.settings.item }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- if kit != blank -%}
+        <form data-kit-form action="{{ routes.cart_add_url }}" method="post">
+          <fieldset class="pills">
+            <legend>Choose the coffee inside</legend>
+            <div class="kit__choices">
+              {%- for variant in kit.variants -%}
+                {%- liquid
+                  assign v_img = nil
+                  assign v_colour = ''
+                  assign v_code = ''
+                  for b in section.blocks
+                    if b.type == 'coffee' and b.settings.product != blank and b.settings.product.title == variant.title
+                      assign v_img = b.settings.image
+                      for tag in b.settings.product.tags
+                        if tag contains 'Colour: '
+                          assign v_colour = tag | remove: 'Colour: '
+                        elsif tag contains 'Code: '
+                          assign v_code = tag | remove: 'Code: '
+                        endif
+                      endfor
+                    endif
+                  endfor
+                  assign v_box = variant.featured_media
+                -%}
+                <label class="pill"{% if v_colour != blank %} style="--c: {{ v_colour }}"{% endif %}>
+                  <input type="radio" name="id" value="{{ variant.id }}"{% if variant.id == first_variant.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}
+                    data-name="{{ variant.title | split: ' ' | first | escape }}"
+                    {%- if v_code != blank %} data-code="{{ v_code }}"{% endif %}
+                    {%- if v_colour != blank %} data-colour="{{ v_colour }}"{% endif %}
+                    {%- if v_img != blank %} data-photo="{{ v_img | image_url: width: 800 }}" data-photo-set="{{ v_img | image_url: width: 480 }} 480w, {{ v_img | image_url: width: 800 }} 800w, {{ v_img | image_url: width: 1200 }} 1200w, {{ v_img | image_url: width: 1600 }} 1600w" data-photo-alt="{{ v_img.alt | escape }}"{% endif %}
+                    {%- if v_box != blank %} data-box="{{ v_box | image_url: width: 480 }}" data-box-set="{{ v_box | image_url: width: 480 }} 480w, {{ v_box | image_url: width: 800 }} 800w" data-box-alt="{{ v_box.alt | escape }}"{% endif %}>
+                  <span>{{ variant.title | split: ' ' | first }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+          <div class="kit__total">
+            <span class="price">{{ kit.price | money_without_trailing_zeros }}</span>
+            {%- if kit.compare_at_price > kit.price -%}
+              <s class="muted">{{ kit.compare_at_price | money_without_trailing_zeros }}</s>
+              <span class="kit__save">Save {{ kit.compare_at_price | minus: kit.price | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+          </div>
+          <button type="submit" class="button button--full">Add the kit to your bag <span class="arrow" aria-hidden="true">&rarr;</span></button>
+        </form>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pour-over kit bundle",
+  "class": "section-kit",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Kit product", "info": "Give each kit variant its own image (the box with that coffee) to switch the inset." },
+    { "type": "image_picker", "id": "image", "label": "Lifestyle image", "info": "Shown when no coffee photo matches. The kit's product photo sits over it as an inset." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Pour-Over Kit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everything for a better morning cup." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Our stoneware dripper, filters, a glass server and a bag of the coffee you choose.</p>" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Included item", "settings": [ { "type": "text", "id": "item", "label": "Item", "default": "Stoneware dripper", "info": "An item containing \"your choice\" names the chosen coffee." } ] },
+    { "type": "coffee", "name": "Coffee photo", "settings": [
+      { "type": "product", "id": "product", "label": "Coffee", "info": "Must match the kit variant's name." },
+      { "type": "image_picker", "id": "image", "label": "Pour-over photo with this coffee" }
+    ] }
+  ],
+  "presets": [ { "name": "Pour-over kit bundle" } ]
+}
+{% endschema %}
