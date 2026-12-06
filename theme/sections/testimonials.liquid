@@ -1,5 +1,5 @@
 {%- comment -%}
-  Hand-picked quotes. The score comes from the reviews.rating / reviews.rating_count metafields a reviews app writes
+  Quotes the merchant adds in the editor, plus an optional reviews app block. The score comes from the reviews.rating / reviews.rating_count metafields a reviews app writes
   for the product picked here, and stays hidden until there are reviews.
 {%- endcomment -%}
 {%- liquid
@@ -19,6 +19,7 @@
     </div>
     <div class="reviews">
       {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}<div class="review-app" {{ block.shopify_attributes }}>{% render block %}</div>{%- continue -%}{%- endif -%}
         <figure class="review" data-reveal {{ block.shopify_attributes }}>
           <p>&ldquo;{{ block.settings.quote }}&rdquo;</p>
           <footer>{{ block.settings.author }}</footer>
@@ -39,7 +40,8 @@
     { "type": "checkbox", "id": "alt_background", "label": "Alternate background", "default": false }
   ],
   "blocks": [
-    { "type": "review", "name": "Review", "limit": 3, "settings": [ { "type": "textarea", "id": "quote", "label": "Quote", "default": "The best coffee I have had at home." }, { "type": "text", "id": "author", "label": "Author", "default": "Customer" } ] }
+    { "type": "@app" },
+    { "type": "review", "name": "Review", "limit": 3, "settings": [ { "type": "textarea", "id": "quote", "label": "Quote" }, { "type": "text", "id": "author", "label": "Author" } ] }
   ],
   "presets": [ { "name": "Testimonials" } ]
 }
