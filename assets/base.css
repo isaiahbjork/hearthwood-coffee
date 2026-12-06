@@ -844,7 +844,7 @@ p { margin: 0 0 1em; }
 }
 
 /* ======================================================================
-   Round 3: the identity layer. Lockup, roast codes, the bag-on-colour card,
+   The identity layer. Lockup, roast codes, the bag-on-colour card,
    the roast stamp, and the scroll-driven hero ("reel").
    ====================================================================== */
 .logo, .logo-mark, .logo-wordmark { fill: currentColor; display: block; }
@@ -1137,7 +1137,7 @@ html:not(.reel-on) .reel__shelf { display: block; padding-top: clamp(4rem, 7vw, 
 .section-header { position: sticky; top: 0; z-index: 40; }
 
 /* ======================================================================
-   Round 3b: the condensing header, the buy box up the page, the stamp as
+   The condensing header, the buy box up the page, the stamp as
    add-to-bag feedback, the label read mark by mark, and the phone passes.
    ====================================================================== */
 
@@ -1274,7 +1274,7 @@ html:not(.reel-on) .reel__shelf { display: block; padding-top: clamp(4rem, 7vw, 
   .grid:has(.card--bag) .promo__media { flex-basis: 9rem; min-height: 9rem; }
 }
 
-/* round 3, pass 2: a pinned way out of the sequence, and the risen bag lit like the room */
+/* a pinned way out of the sequence, and the risen bag lit like the room */
 .reel__cta { display: none; }
 .reel-on .reel__cta { display: flex; position: absolute; left: var(--gutter); bottom: 1.6rem; z-index: 5; gap: 1.2rem; align-items: center; opacity: var(--cta, 0); pointer-events: none; }
 .reel-on .reel.is-cta .reel__cta { pointer-events: auto; }
@@ -1282,7 +1282,7 @@ html:not(.reel-on) .reel__shelf { display: block; padding-top: clamp(4rem, 7vw, 
 .reel-on .reel:not(.is-shelf) .shelf__item:first-child .card__bag { filter: brightness(.86) sepia(.1) saturate(.95) drop-shadow(-18px 26px 26px rgba(10, 8, 6, .45)); }
 .reel-on .shelf__item:first-child .card__bag { transition: filter .6s var(--out); }
 
-/* round 3, pass 2: product page = buy box first, then the coffee */
+/* product page = buy box first, then the coffee */
 .plabel__lede { color: var(--soft); margin: -.4rem 0 1.4rem; max-width: 34rem; }
 .plabel .notes { margin-bottom: .9rem; }
 .pcoffee { margin-top: 2.2rem; border-top: 1px solid var(--color-ink); padding-top: 1.2rem; }
@@ -1307,7 +1307,7 @@ html:not(.reel-on) .reel__shelf { display: block; padding-top: clamp(4rem, 7vw, 
 .plabel .product__title { font-size: clamp(2rem, 2.9vw, 2.75rem); }
 .plabel__top { margin-bottom: 1rem; }
 
-/* round 3, pass 3: the judge's shipped bugs */
+/* phone layout: graphic order, reel line and CTA, cards */
 @media (max-width: 749px) { .iwt .iwt__media--graphic { order: 2; } }
 .reel__line { text-shadow: 0 2px 28px rgba(12, 10, 8, .55); }
 @media (max-width: 749px) {
@@ -1328,7 +1328,7 @@ html:not(.reel-on) .reel__shelf { display: block; padding-top: clamp(4rem, 7vw, 
 .omap__price { font: 400 .75rem/1 var(--mono); letter-spacing: .04em; }
 @media (max-width: 749px) { .omap__key { grid-template-columns: 1fr; } }
 
-/* round 3, pass 4: the final judge's fixes */
+/* card overflow, balanced headings, phone spacing */
 .grid > .card, .shelf .card { min-width: 0; }
 .card__row > span:first-child { overflow-wrap: anywhere; }
 .product__crumbs, .spec dd, .spec__wide dd, .cutoff, .card__title { text-wrap: balance; }
