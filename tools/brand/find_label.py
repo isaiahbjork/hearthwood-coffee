@@ -3,7 +3,7 @@ cx,cy: a point on the bag (selects the Vision instance); topx,topy: a point towa
 import sys, subprocess, numpy as np, cv2, os, tempfile
 photo=sys.argv[1]; cx,cy=map(float,sys.argv[2].split(",")); tx,ty=map(float,sys.argv[3].split(","))
 ratio=float(sys.argv[4]) if len(sys.argv)>4 else 0.738
-T="/Users/zay/factory/docs/books/booktok-studio/video/tools/liftsubject_full"
+T=os.environ.get("LIFTSUBJECT", "liftsubject")  # a subject-lift CLI (Apple Vision): in.jpg out.png at:x,y
 tmp=tempfile.mktemp(suffix=".png")
 img=cv2.imread(photo); H,W=img.shape[:2]
 r=subprocess.run([T,photo,tmp,f"at:{cx/W:.4f},{cy/H:.4f}"],capture_output=True,text=True)

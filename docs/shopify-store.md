@@ -6,7 +6,7 @@ any future expiry, any CVC.**
 ## Setup summary (done 2026-12-05)
 
 The theme is published on the development store `hearthwood-coffee-demo` as theme 195894280468 ("Hearthwood"), and the
-store is set up the way `SHOPIFY_SETUP.md` describes, by `tools/shopify_setup.py` (Admin GraphQL through
+store is set up the way `shopify-setup.md` describes, by `tools/shopify_setup.py` (Admin GraphQL through
 `shopify store execute`; re-runnable, it skips what exists and upserts products by handle):
 
 | Step | What exists in the store |
@@ -49,7 +49,7 @@ $70.20). No card was entered and no order was placed.
 
 ### Not done (needs an app, or not possible on a dev store)
 
-- **Subscriptions**: needs the free Shopify Subscriptions app (no apps were installed in this pass). Create the plan in `SHOPIFY_SETUP.md` §6 (every 1, 2 or 4 weeks, 10% off, the five coffees);
+- **Subscriptions**: needs the free Shopify Subscriptions app (the live store has no apps installed). Create the plan in `shopify-setup.md` §6 (every 1, 2 or 4 weeks, 10% off, the five coffees);
   the product-page picker, the builder's cadence step and the drawer switch appear on their own.
 - **Free shipping on subscription orders**: needs a selling plan first. Then add an automatic free-shipping discount
   with purchase type "Subscription" (or a subscription delivery profile in the app). The script's
@@ -73,5 +73,5 @@ shopify theme push --path theme --store hearthwood-coffee-demo.myshopify.com --t
 shopify theme check --path theme               # 0 offenses
 ```
 
-Manual route for another store: `SHOPIFY_SETUP.md` (upload `hearthwood-theme.zip`, import `products.csv`, then the
+Manual route for another store: `shopify-setup.md` (upload `hearthwood-theme.zip`, import `products.csv`, then the
 collections, pages, menus, discounts and shipping above).

@@ -1,0 +1,8 @@
+{
+  "name": "hearthwood-tools",
+  "private": true,
+  "description": "Static render of the theme (tools/preview.cjs)",
+  "dependencies": {
+    "liquidjs": "^10.31.0"
+  }
+}

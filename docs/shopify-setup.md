@@ -5,7 +5,7 @@ Files: `hearthwood-theme.zip`, `products.csv`, `collections.csv`, and `preview/i
 
 ## 1. Create the development store
 
-1. Sign in at **partners.shopify.com** (Isaiah's own Partner account; see NEEDS.md).
+1. Sign in at **partners.shopify.com**.
 2. **Stores → Add store → Create development store**.
    - Purpose: *Create a store to test and build*.
    - Store name: `hearthwood-coffee-demo` (the URL becomes `hearthwood-coffee-demo.myshopify.com`).
@@ -19,7 +19,7 @@ Files: `hearthwood-theme.zip`, `products.csv`, `collections.csv`, and `preview/i
 ## 2. Upload and publish the theme
 
 1. **Online Store → Themes → Add theme → Upload zip file** → `hearthwood-theme.zip`.
-2. On the uploaded theme: **… → Publish**. Dev stores are password-protected, which is fine for a portfolio.
+2. On the uploaded theme: **… → Publish**. Development stores are password-protected until a plan is chosen.
    Under **Online Store → Preferences → Password protection**, set the message: "Our new shop is roasting. Back very soon."
    The theme's `password.json` template shows it.
 
@@ -145,8 +145,3 @@ Menu handles must match. The theme's settings point at them.
 - [ ] Cart page: same UI, note and gift message, express checkout buttons, checkout opens with WELCOME10 applied while it is held.
 - [ ] Collections: filter pills work and the counts are correct.
 - [ ] Theme editor: every section shows up under *Add section* (presets). The header and footer groups are editable.
-
-## 10. Portfolio links
-
-- Storefront: `https://hearthwood-coffee-demo.myshopify.com`. Password-protected; share the password in the proposal, or use the GitHub Pages preview.
-- Theme editor screenshots make good extra Upwork shots (the sections list proves it is a real OS 2.0 theme).

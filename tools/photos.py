@@ -30,7 +30,7 @@ PHOTOS = {  # output name: source file (labelled first, then incoming)
     "cone-filters-1": "filters.jpg", "brew": "pour.jpg", "subscription": "porch.jpg",
     "hand-burr-grinder-1": "grinder.jpg", "stoneware-mug-1": "mug.jpg", "hero": "roastery.jpg", "story": "window.jpg",
     "beans": "beans.jpg", "founders": "founders.jpg", "farm": "farm.jpg",
-    # round 4: the roastery, its people (backs and hands only) and two origins
+    # the roastery, its people (backs and hands only) and two origins
     "roaster-drum": "r4/roaster-drum.jpg", "stamping": "r4/stamping.jpg", "cupping": "r4/cupping.jpg",
     "tasting-bar": "r4/tasting-bar.jpg", "guji-beds": "r4/guji-beds.jpg", "huila-hillside": "r4/huila-hillside.jpg",
 }

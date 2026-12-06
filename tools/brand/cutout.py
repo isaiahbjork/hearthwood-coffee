@@ -1,7 +1,7 @@
 """cutout.py comp.jpg out.png cx,cy  -> bag only (largest component at the click), holes filled, soft edge, baked contact shadow"""
-import sys, subprocess, numpy as np, cv2
+import os, sys, subprocess, numpy as np, cv2
 src,out,pt=sys.argv[1],sys.argv[2],sys.argv[3]; cx,cy=map(int,pt.split(","))
-T="/Users/zay/factory/docs/books/booktok-studio/video/tools/liftsubject_full"
+T=os.environ.get("LIFTSUBJECT", "liftsubject")  # a subject-lift CLI (Apple Vision): in.jpg out.png at:x,y
 img=cv2.imread(src); H,W=img.shape[:2]
 subprocess.run([T,src,"/tmp/_cut.png",f"at:{cx/W:.4f},{cy/H:.4f}"],capture_output=True)
 m=cv2.imread("/tmp/_cut.png",cv2.IMREAD_UNCHANGED)[...,3]

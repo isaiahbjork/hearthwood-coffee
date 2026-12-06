@@ -12,8 +12,8 @@ from collections import OrderedDict
 
 STORE = "hearthwood-coffee-demo.myshopify.com"
 THEME_ID = "gid://shopify/OnlineStoreTheme/195894280468"
-CLI = "/private/tmp/claude-501/s/502935494231/scratchpad/shopcli/node_modules/.bin/shopify"
-ENV = dict(os.environ, PATH="/Users/zay/.nvm/versions/node/v22.23.5/bin:" + os.environ["PATH"], CI="1")
+CLI = os.environ.get("SHOPIFY_CLI", "shopify")  # path to the Shopify CLI
+ENV = dict(os.environ, CI="1")
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = "https://isaiahbjork.github.io/hearthwood-coffee/images/"  # the GitHub Pages preview hosts every photo
 
