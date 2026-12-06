@@ -43,6 +43,7 @@ A custom Shopify Online Store 2.0 theme for a small-batch specialty roaster in A
 | `tools/preview-cart.js` | A stand-in for Shopify's AJAX cart endpoints and discounts, used only by the static render |
 | `tools/brand/` | The identity: the wordmark from Besley outlines, the label artwork, compositing onto bag photos, cut-outs, SRTM terrain and skylines, roast curves and the origins map |
 | `tools/catalog.py` | One catalog source → `products.csv`, `collections.csv` and `preview-data/catalog.json` |
+| `tools/clear_sample_content.py` | Clears the sample proof before launch (see Before you launch) |
 | `docs/` | Store setup (`shopify-setup.md`) and how the live store was configured (`shopify-store.md`) |
 
 ## Stack
@@ -66,6 +67,17 @@ Lighthouse 12.8, mobile, on the live render (measured 2026-12-06):
 |---|---|---|---|---|---|---|---|
 | Home (median of 3) | 99 | 100 | 100 | 100 | 1.9 s | 0 ms | 0.001 |
 | Product (Kenya) | 99 | 100 | 100 | 100 | 2.1 s | 0 ms | 0.001 |
+
+## Before you launch
+
+This store is set up as a showcase, so it ships with sample Bestseller labels, marked illustrative in the footer. One command clears them before a real store opens:
+
+```bash
+python3 tools/clear_sample_content.py                                          # dry run: lists everything it would remove
+python3 tools/clear_sample_content.py --push --store your-shop.myshopify.com   # clean the templates, clear the sample store data, push
+```
+
+It drops `bestseller` from the product page's badge list and, with `--store`, removes the `Bestseller` tag the setup script puts on products (the card label). `theme/` is left as it is: the cleaned copy goes to `build/theme-clean/`, and sections are hidden rather than deleted, so the store's own reviews app or real testimonials can take their place in the theme editor.
 
 ## Run locally
 
