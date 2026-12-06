@@ -225,9 +225,15 @@ async function renderPage(outFile, template, extra) {
     content_for_header: '<script>window.HW_PREVIEW = true;</script>',
     ...extra,
   };
+  if (globals.canonical_url.endsWith('index.html')) globals.canonical_url = globals.canonical_url.slice(0, -'index.html'.length);
+  if (!globals.page_image && globals.product) globals.page_image = globals.product.featured_image;
+  // Shopify's page_title, page_description, page_image, canonical_url and request are global too (snippets/meta-tags reads them)
+  engine.options.globals = { settings, shop: SHOP, routes: ROUTES, request: globals.request, canonical_url: globals.canonical_url,
+    page_title: globals.page_title, page_description: globals.page_description, page_image: globals.page_image };
   const tjson = JSON.parse(read('templates/' + template + '.json'));
   globals.content_for_layout = await renderGroup(tjson, globals);
   let html = await engine.parseAndRender(read('layout/theme.liquid'), globals);
+  html = html.split('https:' + P).join('https://isaiahbjork.github.io/hearthwood-coffee/'); // absolute URLs for og:image
   html = html.split(P).join(base);
   // the cart stand-in must run before theme.js (both deferred, so document order decides)
   html = html.replace(`<script src="${base}assets/theme.js" defer="defer"></script>`, `<script src="${base}assets/preview-cart.js" defer="defer"></script><script src="${base}assets/theme.js" defer="defer"></script>`);
