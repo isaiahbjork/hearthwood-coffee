@@ -23,7 +23,7 @@
   if product.tags contains 'Bundle'
     assign saved = product.compare_at_price | minus: product.price | money_without_trailing_zeros
     assign status = 'Bundle, save ' | append: saved
-  elsif settings.bestseller_tag != blank and product.tags contains settings.bestseller_tag
+  elsif product.tags contains 'Bestseller'
     assign status = 'Bestseller'
   elsif product.tags contains 'Back in stock'
     assign status = 'Back in stock'
